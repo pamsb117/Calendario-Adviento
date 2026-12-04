@@ -8,6 +8,14 @@
   const ORDEN = [7, 15, 3, 20, 12, 24, 1, 18, 9, 5, 22, 14, 0, 10, 2, 17, 21, 8, 13, 4, 19, 11, 6, 23, 16];
 
   const params = new URLSearchParams(location.search);
+
+  // ?reset → borra puertas abiertas y vales canjeados en este celular
+  const reiniciado = params.has("reset");
+  if (reiniciado) {
+    localStorage.removeItem(`adviento-${ANIO}-abiertas`);
+    localStorage.removeItem(`adviento-${ANIO}-canjeados`);
+    history.replaceState(null, "", location.pathname);
+  }
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ?fecha=2026-12-24 → simula ese día (para que tú lo pruebes). No guarda nada.
@@ -424,6 +432,7 @@
   }
   actualizarContador();
   setInterval(actualizarContador, 1000);
+  if (reiniciado) avisar("Calendario reiniciado ✨ Todo como nuevo");
 
   // ---------- Confeti ----------
   function confeti(n) {
