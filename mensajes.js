@@ -35,30 +35,36 @@ const CONFIG = {
 
 const MENSAJES = {
   1: {
+    imagen: "img/dia01.jpg",
     titulo: "Empieza la cuenta regresiva",
     texto:
       "Hoy empieza diciembre y con él 24 puertitas solo para ti.\n\nCasi todas esconden un regalito o un vale para canjear conmigo, así que guárdalos bien. 😉\n\nY la última… la del 24, es la más especial de todas, porque ese día es TU día. 🎂",
   },
   2: {
+    imagen: "img/dia02.jpg",
     vale: true,
     titulo: "Algo dulce para alguien dulce",
     texto: "Vale por el dulce o chocolate que se te antoje. 🍫\n\nTú me dices cuál y te lo llevo.",
   },
   3: {
+    imagen: "img/dia03.jpg",
     vale: true,
     titulo: "Noche de peli",
     texto: "Vale por una noche de película donde TÚ eliges todo: la peli, el lugar en el sillón y la cobija.\n\nY yo prometo no quejarme ni dormirme a la mitad. 🎬",
   },
   4: {
+    imagen: "img/dia04.jpg",
     vale: true,
     titulo: "Vale por un antojo",
     texto: "¿Se te antojó algo? Tú dices qué y yo voy por él. 🍟🍩🌮\n\nSin preguntas, sin \"¿segura?\".",
   },
   5: {
+    imagen: "img/dia05.jpg",
     titulo: "Razón #1 por la que te amo",
     texto: "Por tus ojitos.\n\nPorque cuando me miras se me olvida todo lo demás, y podría quedarme viéndolos toda la vida.\n\nAunque, siendo honesto, la lista es larguísima: me gusta todo de ti. Pero tus ojitos van primero. 💗",
   },
   6: {
+    imagen: "img/dia06.jpg",
     vale: true,
     titulo: "Vale por un postre",
     texto: "Pastel, crepas, churros, pay… el que tú quieras. 🍰\n\nEl postre lo escoges tú; yo nada más pago y te robo una probadita.",
@@ -74,11 +80,13 @@ const MENSAJES = {
     posicionFoto: "center 72%",
   },
   8: {
+    imagen: "img/dia08.jpg",
     vale: true,
     titulo: "Tú eliges, yo invito",
     texto: "Vale por una salida al restaurante que tú quieras. 🍽️\n\nTú escoges el lugar, pides lo que se te antoje y yo invito. Así de fácil.",
   },
   9: {
+    imagen: "img/dia09.jpg",
     vale: true,
     titulo: "Una bebida rica",
     texto: "Vale por la bebida que tú quieras, de donde tú quieras. ☕🧋\n\nCafecito, frappé, chocolate caliente… tú escoges y yo invito, para tomárnoslo juntos mientras platicamos.",
@@ -90,21 +98,25 @@ const MENSAJES = {
     foto: "fotos/cdmx.jpg",
   },
   11: {
+    imagen: "img/dia11.jpg",
     vale: true,
     titulo: "Día de comer rico",
     texto: "Vale por un día de tacos, pizza o sushi: tú decides. 🌮🍕🍣\n\n(O los tres, no te voy a juzgar.)",
   },
   12: {
+    imagen: "img/dia12.jpg",
     vale: true,
     titulo: "Drinks juntos",
     texto: "Vale por una tarde o noche de drinks, solo tú y yo. 🍹🥂\n\nTú escoges el lugar y lo que quieras tomar; yo invito y me encargo de que lleguemos bien a casa.",
   },
   13: {
+    imagen: "img/dia13.jpg",
     vale: true,
     titulo: "Vamos a desayunar",
     texto: "Vale por salir a desayunar a donde tú quieras. 🥞\n\nHotcakes, chilaquiles, pan dulce… tú escoges el lugar y yo invito.",
   },
   14: {
+    imagen: "img/dia14.jpg",
     vale: true,
     titulo: "Chef por un día",
     texto: "Vale por lo que tú quieras que te cocine. 👨‍🍳\n\nTú escoges el platillo y yo me pongo el mandil. No prometo que quede como en restaurante, pero sí que va a llevar mucho amor (y que yo lavo los trastes).",
@@ -121,26 +133,31 @@ const MENSAJES = {
     textoEnlace: "▶︎ Nuestra canción",
   },
   16: {
+    imagen: "img/dia16.jpg",
     vale: true,
     titulo: "Picnic",
     texto: "Vale por un picnic o un día de parque, solo tú y yo. 🧺\n\nYo llevo la comida y la cobija; tú nada más llevas tu sonrisa.",
   },
   17: {
+    imagen: "img/dia17.jpg",
     vale: true,
     titulo: "Un lugar nuevo",
     texto: "Vale por conocer juntos un lugar al que nunca hayamos ido. 🗺️\n\nUn museo, un pueblito, una feria o un café nuevo: tú escoges y vamos a estrenarlo juntos.",
   },
   18: {
+    imagen: "img/dia18.jpg",
     vale: true,
     titulo: "A donde tú quieras",
     texto: "Vale por un día para ir a donde tú quieras. 🚗✨\n\nTú escoges el plan y yo te sigo, sin preguntas y sin peros.",
   },
   19: {
+    imagen: "img/dia19.jpg",
     vale: true,
     titulo: "Vale por un helado",
     texto: "Aunque haga frío, un helado nunca está de más. 🍦\n\nDel sabor que quieras y con todos los toppings.",
   },
   20: {
+    imagen: "img/dia20.jpg",
     vale: true,
     titulo: "Siesta juntos",
     texto: "Vale por una siesta juntos, sin alarma y sin prisas. 😴\n\nAbrazaditos hasta que nos despertemos solos.",
