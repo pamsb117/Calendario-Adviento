@@ -718,7 +718,7 @@ h1 {
 
 /* Bloqueada: listón y moño apagaditos */
 .puerta.bloqueada:not(.grande) .banda,
-.puerta.bloqueada:not(.grande) .mono { filter: saturate(0.75) opacity(0.85); }
+.puerta.bloqueada:not(.grande) .mono { display: none; }
 
 /* Desenvolver: el moño sale volando antes de abrir */
 .puerta.desenvolviendo .mono { animation: volar 0.34s cubic-bezier(.4,0,.6,1) forwards; }
