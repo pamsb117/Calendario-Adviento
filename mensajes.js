@@ -53,7 +53,7 @@ const MENSAJES = {
     texto: "¿Se te antojó algo? Tú dices qué y yo voy por él. 🍟🍩🌮\n\nSin preguntas, sin \"¿segura?\".",
   },
   5: {
-    titulo: "Razón #1 por la que te quiero",
+    titulo: "Razón #1 por la que te amo",
     texto: "Por tus ojitos.\n\nPorque cuando me miras se me olvida todo lo demás, y podría quedarme viéndolos toda la vida.\n\nAunque, siendo honesto, la lista es larguísima: me gusta todo de ti. Pero tus ojitos van primero. 💗",
   },
   6: {
@@ -103,7 +103,7 @@ const MENSAJES = {
     texto: "Vale por lo que tú quieras que te cocine. 👨‍🍳\n\nTú escoges el platillo y yo me pongo el mandil. No prometo que quede como en restaurante, pero sí que va a llevar mucho amor (y que yo lavo los trastes).",
   },
   15: {
-    titulo: "Razón #2 por la que te quiero",
+    titulo: "Razón #2 por la que te amo",
     texto: "Por cómo te ríes cuando algo te da mucha risa y ya no puedes parar.\n\nEs de mis cosas favoritas en el mundo. 💗\n\nY hoy te dejo nuestra canción, para que la escuches pensando en nosotros. 🎶",
     enlace: "https://youtu.be/Or3vOfxRcr4",
     textoEnlace: "▶︎ Nuestra canción",
