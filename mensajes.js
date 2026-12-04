@@ -69,7 +69,7 @@ const MENSAJES = {
       "¿Te acuerdas de esta noche? Fue nuestra primera Navidad juntos, en 2024.\n\n" +
       "Todo lleno de luces, gente por todos lados… y yo solo podía verte a ti. Ese abrazo debajo del árbol gigante es de mis recuerdos favoritos.\n\n" +
       "Y también fue tu primer cumpleaños que me tocó celebrar contigo. Desde ahí diciembre es mi mes favorito, porque es tuyo.\n\n" +
-      "Este año es nuestra segunda Navidad, y quiero que sean muchísimas más. 🎄💗",
+      "Este año ya es nuestra tercera Navidad juntos, y quiero que sean muchísimas más. 🎄💗",
     foto: "fotos/navidad2024.jpg",
     posicionFoto: "center 72%",
   },
