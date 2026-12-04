@@ -975,9 +975,9 @@ body::after {
 .puerta.adorno .gato { filter: drop-shadow(0 3px 4px rgba(184, 40, 92, 0.18)); }
 
 /* Gatito dormido en el pie */
-.gato-dormido { position: relative; width: 110px; margin: 0 auto 6px; }
+.gato-dormido { position: relative; width: 118px; margin: 0 auto 6px; }
 .gato-dormido svg { display: block; width: 100%; height: auto; overflow: visible; }
-.gato-dormido svg ellipse:first-of-type { animation: respirar 3.2s ease-in-out infinite; transform-origin: 68px 60px; transform-box: view-box; }
+.gato-dormido .cuerpo { animation: respirar 3.2s ease-in-out infinite; transform-origin: 72px 64px; transform-box: view-box; }
 @keyframes respirar {
   50% { transform: scaleY(1.06); }
 }
@@ -999,7 +999,7 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gato .ojos, .gato .orejas, .zzz i, .gato-dormido svg ellipse:first-of-type { animation: none; }
+  .gato .ojos, .gato .orejas, .zzz i, .gato-dormido .cuerpo { animation: none; }
   .zzz i { opacity: 0.7; }
   .zzz i:nth-child(2) { transform: translate(-6px, -10px); }
   .zzz i:nth-child(3) { transform: translate(-12px, -20px); }
