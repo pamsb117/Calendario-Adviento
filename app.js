@@ -18,8 +18,10 @@
   }
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ?fecha=2026-12-24 → simula ese día (para que tú lo pruebes). No guarda nada.
-  const fechaSimulada = params.get("fecha");
+  // ?fecha=2026-12-24&clave=… → simula ese día (para que tú lo pruebes). No guarda nada.
+  // Solo funciona con la clave, para que ella no pueda adelantarse con un link de prueba
+  const CLAVE_PRUEBA = "angelito-7k3q";
+  const fechaSimulada = params.get("clave") === CLAVE_PRUEBA ? params.get("fecha") : null;
   const modoPrueba = Boolean(fechaSimulada);
 
   function ahora() {

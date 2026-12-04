@@ -11,12 +11,15 @@ Las fotos se suben a la carpeta `fotos/` y se ponen como `foto: "fotos/dia4.jpg"
 
 ## Probar sin esperar
 
-Agrega `?fecha=AAAA-MM-DD` al final de la URL para simular un día:
+Agrega `?fecha=AAAA-MM-DD&clave=…` al final de la URL para simular un día
+(la clave es `CLAVE_PRUEBA` en `app.js`; sin ella el link funciona como el normal):
 
-- `…/?fecha=2026-12-10` → como si fuera el 10 de diciembre
-- `…/?fecha=2026-12-24` → el día del cumpleaños
+- `…/?fecha=2026-12-10&clave=…` → como si fuera el 10 de diciembre
+- `…/?fecha=2026-12-24&clave=…` → el día del cumpleaños
 
 En modo prueba no se guarda qué puertas se abrieron, así que no le arruinas nada a ella.
+
+Para dejar el calendario como nuevo en un celular: `…/?reset`
 
 ## Cómo funciona
 
