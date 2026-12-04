@@ -151,9 +151,14 @@ const MENSAJES = {
     texto: "Con este vale, lo que me pidas, la respuesta es SÍ. ✅\n\n(Dentro de lo razonable… úsalo con sabiduría 😅)",
   },
   23: {
-    titulo: "Mañana es tu día",
+    titulo: "Nuestra segunda Navidad",
     texto:
-      "Esta es la última puertita antes del gran día.\n\nMañana es Nochebuena, pero sobre todo es tu cumpleaños, y quiero que sea un día tan bonito como tú.\n\nDuerme rico, que mañana te espera la puerta más especial. 🌙✨",
+      "Esta fue nuestra segunda Navidad juntos, en 2025.\n\n" +
+      "Mírate: con esa sonrisa y yo dándote un beso frente al árbol. Cada diciembre contigo es más bonito que el anterior.\n\n" +
+      "Y mañana empieza nuestra tercera Navidad… y también tu cumpleaños. 🎂\n\n" +
+      "Esta es la última puertita antes del gran día. Duerme rico, que mañana te espera la más especial de todas. 🌙✨",
+    foto: "fotos/navidad2025.jpg",
+    posicionFoto: "center 75%",
   },
 
   // 🎂 EL GRAN DÍA — Nochebuena + su cumpleaños
