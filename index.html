@@ -35,11 +35,52 @@
   <div class="burbujas" aria-hidden="true">
     <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
   </div>
+  <div class="luces" id="luces" aria-hidden="true"></div>
   <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <!-- Moños de regalo (se reutilizan en cada puerta) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-rosa" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffb3cf" /><stop offset=".55" stop-color="#f0588f" /><stop offset="1" stop-color="#c22f66" />
+      </linearGradient>
+      <linearGradient id="g-oro" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff1c2" /><stop offset=".5" stop-color="#f3c25f" /><stop offset="1" stop-color="#c98a26" />
+      </linearGradient>
+      <symbol id="mono-forma" viewBox="0 0 48 38">
+        <path d="M22 19 L13 36 L18 33.5 L21 37 L24.5 21 Z" />
+        <path d="M26 19 L35 36 L30 33.5 L27 37 L23.5 21 Z" />
+        <path d="M24 17 C14 2 1 5 3.5 15 C5.5 24 16 23 24 17 Z" />
+        <path d="M24 17 C34 2 47 5 44.5 15 C42.5 24 32 23 24 17 Z" />
+      </symbol>
+      <symbol id="mono-rosa" viewBox="0 0 48 38">
+        <use href="#mono-forma" fill="url(#g-rosa)" />
+        <path d="M22 16 C15 8 8 8 8 14" fill="none" stroke="#a8204f" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M26 16 C33 8 40 8 40 14" fill="none" stroke="#a8204f" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round" />
+        <ellipse cx="11" cy="9" rx="4" ry="1.8" transform="rotate(-25 11 9)" fill="#fff" fill-opacity=".7" />
+        <ellipse cx="37" cy="9" rx="4" ry="1.8" transform="rotate(25 37 9)" fill="#fff" fill-opacity=".55" />
+        <ellipse cx="24" cy="17.5" rx="5" ry="5.2" fill="url(#g-rosa)" stroke="#c22f66" stroke-opacity=".5" />
+        <ellipse cx="22.6" cy="15.6" rx="1.8" ry="1.2" fill="#fff" fill-opacity=".8" />
+      </symbol>
+      <symbol id="mono-oro" viewBox="0 0 48 38">
+        <use href="#mono-forma" fill="url(#g-oro)" />
+        <path d="M22 16 C15 8 8 8 8 14" fill="none" stroke="#9a6414" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M26 16 C33 8 40 8 40 14" fill="none" stroke="#9a6414" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round" />
+        <ellipse cx="11" cy="9" rx="4" ry="1.8" transform="rotate(-25 11 9)" fill="#fff" fill-opacity=".8" />
+        <ellipse cx="37" cy="9" rx="4" ry="1.8" transform="rotate(25 37 9)" fill="#fff" fill-opacity=".6" />
+        <ellipse cx="24" cy="17.5" rx="5" ry="5.2" fill="url(#g-oro)" stroke="#b07a1e" stroke-opacity=".6" />
+        <ellipse cx="22.6" cy="15.6" rx="1.8" ry="1.2" fill="#fff" fill-opacity=".9" />
+      </symbol>
+    </defs>
+  </svg>
 
   <main>
     <header class="portada">
-      <p class="eyebrow">Diciembre <span id="anio"></span></p>
+      <div class="esferas" aria-hidden="true">
+        <span class="esfera e1"></span><span class="esfera e2"></span>
+        <span class="esfera e3"></span><span class="esfera e4"></span>
+      </div>
+      <p class="eyebrow"><i>✦</i> Diciembre <span id="anio"></span> <i>✦</i></p>
       <h1>Calendario de Adviento</h1>
       <p class="saludo">Para <span id="nombre"></span> 💗</p>
       <p class="contador" id="contador" aria-live="polite"></p>

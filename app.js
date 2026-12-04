@@ -67,6 +67,9 @@
     b.innerHTML = `
       <span class="interior${m.imagen ? " con-imagen" : ""}">${relleno}<span class="marca-canje" aria-hidden="true"></span></span>
       <span class="tapa">
+        <span class="banda" aria-hidden="true"></span>
+        ${dia === 24 ? '<span class="destellos" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span>' : ""}
+        <svg class="mono" aria-hidden="true"><use href="#${dia === 24 ? "mono-oro" : "mono-rosa"}" /></svg>
         <span class="num">${dia}</span>
         ${dia === 24 ? '<span class="sub">Tu cumple</span>' : ""}
       </span>`;
@@ -111,9 +114,50 @@
     const yaAbierta = abiertas.has(dia);
     abiertas.add(dia);
     guardar();
-    pintarEstados();
-    // Deja ver la animación de la puerta antes de mostrar el mensaje
-    setTimeout(() => mostrar(dia), yaAbierta || reducido ? 0 : 550);
+    if (yaAbierta || reducido) {
+      pintarEstados();
+      mostrar(dia);
+      return;
+    }
+    // Desenvolver: primero sale volando el moño, luego se abre la puerta
+    const b = puertas[dia];
+    b.classList.add("desenvolviendo");
+    if (navigator.vibrate) navigator.vibrate(15);
+    setTimeout(() => {
+      b.classList.remove("desenvolviendo");
+      pintarEstados();
+      estallido(b, dia === 24 ? 26 : 14);
+    }, 320);
+    setTimeout(() => mostrar(dia), 320 + 600);
+  }
+
+  /** Corazoncitos y destellos que salen de la puerta al abrirla. */
+  function estallido(el, n) {
+    if (!el.animate) return;
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const formas = ["♥", "✦", "♥", "•"];
+    const colores = ["#e0457b", "#ff8fb8", "#f3c25f", "#ffffff", "#c9a7ff"];
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement("span");
+      p.className = "particula";
+      p.textContent = formas[i % formas.length];
+      p.style.left = cx + "px";
+      p.style.top = cy + "px";
+      p.style.color = colores[i % colores.length];
+      p.style.fontSize = 10 + Math.random() * 10 + "px";
+      document.body.appendChild(p);
+      const ang = (i / n) * Math.PI * 2 + Math.random() * 0.5;
+      const dist = r.width * (0.55 + Math.random() * 0.5);
+      p.animate(
+        [
+          { transform: "translate(-50%, -50%) scale(0.4)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist}px)) scale(1) rotate(${Math.random() * 90 - 45}deg)`, opacity: 0 },
+        ],
+        { duration: 700 + Math.random() * 300, easing: "cubic-bezier(.2,.8,.3,1)" }
+      ).onfinish = () => p.remove();
+    }
   }
 
   function diasHasta(dia) {
@@ -290,7 +334,9 @@
       const mnt = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
       const sg = String(s % 60).padStart(2, "0");
       const prox = limite + 1;
-      el.textContent = `${prox === 24 ? "Tu cumple" : `Puerta ${prox}`} en ${h}:${mnt}:${sg}`;
+      el.innerHTML =
+        `<span class="c-txt">${prox === 24 ? "Tu cumple" : `Puerta ${prox}`} en</span>` +
+        `<span class="c-dig">${h}</span><b>:</b><span class="c-dig">${mnt}</span><b>:</b><span class="c-dig">${sg}</span>`;
     }
 
     // Si cambió el día con la página abierta, actualiza las puertas
@@ -322,6 +368,21 @@
     }, 450);
   }
 
+  // ---------- Luces de fondo (bokeh) ----------
+  const luces = $("luces");
+  const tonos = ["#fff6d8", "#ffd98a", "#ffffff", "#ffb3cf", "#e3c9ff"];
+  for (let i = 0; i < 18; i++) {
+    const l = document.createElement("span");
+    const t = 6 + Math.random() * 26;
+    l.style.width = l.style.height = t + "px";
+    l.style.left = Math.random() * 100 + "%";
+    l.style.top = Math.random() * 100 + "%";
+    l.style.setProperty("--c", tonos[i % tonos.length]);
+    l.style.animationDuration = 3 + Math.random() * 5 + "s";
+    l.style.animationDelay = -Math.random() * 6 + "s";
+    luces.appendChild(l);
+  }
+
   // ---------- Nieve ----------
   const cv = $("nieve");
   const ctx = cv.getContext("2d");
@@ -338,19 +399,31 @@
       r: 0.8 + Math.random() * 2.2,
       v: 0.25 + Math.random() * 0.7,
       d: Math.random() * Math.PI * 2,
+      corazon: Math.random() < 0.28,
     }));
+  }
+  function dibujar(c) {
+    ctx.beginPath();
+    if (c.corazon) {
+      const s = c.r * 1.9;
+      ctx.fillStyle = "rgba(255,150,190,0.85)";
+      ctx.moveTo(c.x, c.y + s * 0.35);
+      ctx.bezierCurveTo(c.x - s * 1.1, c.y - s * 0.35, c.x - s * 0.45, c.y - s * 1.05, c.x, c.y - s * 0.4);
+      ctx.bezierCurveTo(c.x + s * 0.45, c.y - s * 1.05, c.x + s * 1.1, c.y - s * 0.35, c.x, c.y + s * 0.35);
+    } else {
+      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    }
+    ctx.fill();
   }
   function nevar() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
     for (const c of copos) {
       c.y += c.v;
       c.d += 0.01;
       c.x += Math.sin(c.d) * 0.3;
       if (c.y > innerHeight + 5) { c.y = -5; c.x = Math.random() * innerWidth; }
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-      ctx.fill();
+      dibujar(c);
     }
     requestAnimationFrame(nevar);
   }
@@ -358,7 +431,6 @@
   addEventListener("resize", medir);
   if (!reducido) nevar();
   else { // Nieve quieta
-    ctx.fillStyle = "rgba(255,255,255,0.5)";
-    copos.forEach((c) => { ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill(); });
+    copos.forEach(dibujar);
   }
 })();

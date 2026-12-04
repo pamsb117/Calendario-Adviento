@@ -42,9 +42,9 @@ body {
   opacity: 0.85;
   animation: flotar 18s ease-in-out infinite alternate;
 }
-.b1 { width: 70vw; height: 70vw; left: -20vw; top: -10vh; background: #ff9ec4; }
-.b2 { width: 60vw; height: 60vw; right: -20vw; top: 30vh; background: #ffc2a8; animation-delay: -6s !important; }
-.b3 { width: 55vw; height: 55vw; left: -10vw; bottom: -15vh; background: #d9b8ff; animation-delay: -12s !important; }
+.b1 { width: 70vw; height: 70vw; left: -20vw; top: -10vh; background: #ff8dbb; }
+.b2 { width: 60vw; height: 60vw; right: -20vw; top: 30vh; background: #ffb79c; animation-delay: -6s !important; }
+.b3 { width: 55vw; height: 55vw; left: -10vw; bottom: -15vh; background: #d1a9ff; animation-delay: -12s !important; }
 .b4 { width: 40vw; height: 40vw; right: 5vw; top: -5vh; background: #ffe1ec; animation-delay: -3s !important; }
 @keyframes flotar {
   0%   { transform: translate(0, 0) scale(1); }
@@ -229,8 +229,9 @@ h1 {
 .puerta.bloqueada .tapa::before {
   content: "🔒";
   position: absolute;
-  top: 7px;
-  right: 8px;
+  bottom: 7px;
+  left: 8px;
+  z-index: 2;
   font-size: 0.65rem;
   opacity: 0.7;
 }
@@ -658,3 +659,258 @@ h1 {
 }
 
 .talon.usado .talon-nota { max-width: 60%; }
+
+/* =========================================================
+   DISEÑO v2 · regalos, cumple, portada y ambiente
+   ========================================================= */
+
+/* ---------- Listón en diagonal + moño en la esquina ---------- */
+.puerta .banda {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(225deg,
+    transparent 0 17%,
+    rgba(176, 34, 88, 0.35) 17% 17.7%,
+    rgba(244, 98, 152, 0.8) 17.7%,
+    rgba(255, 196, 220, 0.95) 22%,
+    rgba(236, 86, 140, 0.8) 26.3%,
+    rgba(176, 34, 88, 0.35) 26.3% 27%,
+    transparent 27%);
+}
+.puerta .mono {
+  position: absolute;
+  z-index: 2;
+  width: 38%;
+  height: 31%;
+  left: 77%;
+  top: 23%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  filter: drop-shadow(0 2px 2px rgba(150, 30, 80, 0.3));
+  overflow: visible;
+  pointer-events: none;
+}
+.puerta .num { z-index: 1; }
+
+/* Disponible: el moño se mueve y un brillo cruza el vidrio */
+.puerta.disponible .mono { animation: menear 2.4s ease-in-out infinite; }
+@keyframes menear {
+  0%, 70%, 100% { transform: translate(-50%, -50%) rotate(45deg) scale(1); }
+  78% { transform: translate(-50%, -50%) rotate(35deg) scale(1.08); }
+  86% { transform: translate(-50%, -50%) rotate(54deg) scale(1.08); }
+  94% { transform: translate(-50%, -50%) rotate(42deg) scale(1); }
+}
+.puerta.disponible .tapa::before,
+.puerta.grande .tapa::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%);
+  transform: translateX(-120%);
+  animation: barrido 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes barrido {
+  0%, 55% { transform: translateX(-120%); }
+  100%    { transform: translateX(120%); }
+}
+
+/* Bloqueada: listón y moño apagaditos */
+.puerta.bloqueada:not(.grande) .banda,
+.puerta.bloqueada:not(.grande) .mono { filter: saturate(0.75) opacity(0.85); }
+
+/* Desenvolver: el moño sale volando antes de abrir */
+.puerta.desenvolviendo .mono { animation: volar 0.34s cubic-bezier(.4,0,.6,1) forwards; }
+.puerta.desenvolviendo .banda { transition: opacity 0.3s; opacity: 0; }
+@keyframes volar {
+  to { transform: translate(10%, -160%) rotate(110deg) scale(1.5); opacity: 0; }
+}
+.puerta.abierta .mono,
+.puerta.abierta .banda,
+.puerta.abierta .destellos { display: none; }
+
+.particula {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(184, 40, 92, 0.35);
+}
+
+/* ---------- Puerta del 24 ---------- */
+.puerta.grande .tapa {
+  border: 1.5px solid rgba(255, 228, 170, 0.95);
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(70% 60% at 50% 60%, rgba(255, 214, 140, 0.35), transparent 70%),
+    linear-gradient(150deg, rgba(255, 160, 200, 0.65), rgba(214, 56, 115, 0.6));
+  animation: aura 3s ease-in-out infinite;
+}
+@keyframes aura {
+  0%, 100% { box-shadow: var(--brillo), var(--sombra), 0 0 0 0 rgba(243, 194, 95, 0); }
+  50%      { box-shadow: var(--brillo), var(--sombra), 0 0 22px 4px rgba(243, 194, 95, 0.55); }
+}
+.puerta.grande .banda {
+  background: linear-gradient(225deg,
+    transparent 0 15%,
+    rgba(160, 105, 25, 0.4) 15% 15.6%,
+    rgba(240, 190, 90, 0.85) 15.6%,
+    rgba(255, 242, 200, 0.95) 20%,
+    rgba(226, 170, 70, 0.85) 24.4%,
+    rgba(160, 105, 25, 0.4) 24.4% 25%,
+    transparent 25%);
+}
+.puerta.grande .mono { width: 36%; height: 29%; left: 80%; top: 20%; }
+.puerta.grande .num {
+  font-size: 4rem;
+  text-shadow: 0 2px 0 rgba(184, 40, 92, 0.25), 0 4px 18px rgba(184, 40, 92, 0.5);
+}
+.puerta.grande .sub { text-shadow: 0 1px 6px rgba(184, 40, 92, 0.45); }
+
+.destellos i {
+  position: absolute;
+  z-index: 1;
+  font-style: normal;
+  color: #fff6d6;
+  text-shadow: 0 0 8px rgba(255, 214, 140, 0.95);
+  animation: titilar 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.destellos i:nth-child(1) { left: 14%; top: 16%; font-size: 1rem; }
+.destellos i:nth-child(2) { left: 22%; bottom: 14%; font-size: 0.7rem; animation-delay: -0.7s; }
+.destellos i:nth-child(3) { right: 12%; bottom: 20%; font-size: 1.1rem; animation-delay: -1.3s; }
+.destellos i:nth-child(4) { left: 46%; top: 9%; font-size: 0.6rem; animation-delay: -1.8s; }
+.destellos i:nth-child(5) { right: 34%; bottom: 7%; font-size: 0.8rem; animation-delay: -0.3s; }
+@keyframes titilar {
+  0%, 100% { opacity: 0.15; transform: scale(0.6) rotate(0deg); }
+  50%      { opacity: 1;    transform: scale(1.15) rotate(20deg); }
+}
+
+/* ---------- Portada ---------- */
+.portada { position: relative; }
+
+.eyebrow i {
+  font-style: normal;
+  display: inline-block;
+  color: #f3b64a;
+  animation: titilar 2.6s ease-in-out infinite;
+}
+.eyebrow i:last-child { animation-delay: -1.3s; }
+
+h1 {
+  background: linear-gradient(180deg, #e2558c 0%, #b8285c 70%, #9e1f4f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 6px 14px rgba(224, 69, 123, 0.25));
+}
+
+.saludo span {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--fresa-osc);
+  padding: 0 2px;
+}
+
+/* Esferas navideñas colgando */
+.esferas { position: absolute; inset: 0; pointer-events: none; }
+.esfera {
+  position: absolute;
+  top: calc(-28px - env(safe-area-inset-top));
+  width: var(--t);
+  height: calc(var(--hilo) + var(--t) + 4px);
+  transform-origin: 50% 0;
+  animation: columpio 4.5s ease-in-out infinite alternate;
+}
+.esfera::before { /* hilo */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: var(--hilo);
+  background: rgba(184, 40, 92, 0.35);
+}
+.esfera::after { /* bola de vidrio con tapita */
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--t);
+  height: var(--t);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 12%, rgba(255, 255, 255, 0) 32%),
+    radial-gradient(circle at 50% 60%, var(--c1), var(--c2));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 10px rgba(184, 40, 92, 0.25), inset 0 -3px 6px rgba(0, 0, 0, 0.08);
+}
+.e1 { --t: 22px; --hilo: 30px; --c1: #ffb3cf; --c2: #e0457b; left: 1%; }
+.e2 { --t: 14px; --hilo: 12px; --c1: #fff1c2; --c2: #e0a83f; left: 12%; animation-delay: -1.5s; }
+.e3 { --t: 18px; --hilo: 44px; --c1: #ecdcff; --c2: #a77fe6; right: 2%; animation-delay: -2.5s; }
+.e4 { --t: 13px; --hilo: 16px; --c1: #ffd6e5; --c2: #f27aa8; right: 13%; animation-delay: -0.8s; }
+@keyframes columpio {
+  from { transform: rotate(-5deg); }
+  to   { transform: rotate(5deg); }
+}
+
+/* Contador con dígitos de vidrio */
+.contador {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.contador .c-txt { margin-right: 6px; }
+.contador .c-dig {
+  min-width: 2ch;
+  padding: 3px 6px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(184, 40, 92, 0.15);
+  font-family: "Fredoka", system-ui, sans-serif;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.contador b { color: var(--fresa); }
+
+/* ---------- Fondo: luces bokeh ---------- */
+.luces { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.luces span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 0 35%, transparent 70%);
+  filter: blur(1.5px);
+  opacity: 0.2;
+  animation: brillar ease-in-out infinite alternate;
+}
+@keyframes brillar {
+  from { opacity: 0.15; transform: scale(0.8); }
+  to   { opacity: 0.85; transform: scale(1.15); }
+}
+/* Viñeta suave para que el centro resalte */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(130% 90% at 50% 40%, transparent 55%, rgba(214, 70, 130, 0.14));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .puerta.disponible .mono,
+  .puerta.disponible .tapa::before,
+  .puerta.grande .tapa::before,
+  .puerta.grande .tapa,
+  .destellos i,
+  .eyebrow i,
+  .esfera,
+  .luces span { animation: none; }
+  .puerta.disponible .tapa::before,
+  .puerta.grande .tapa::before { display: none; }
+}
