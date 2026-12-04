@@ -73,8 +73,8 @@ const MENSAJES = {
   },
   9: {
     vale: true,
-    titulo: "Un cafecito",
-    texto: "Vale por tu café (o bebida) favorito de tu lugar favorito. ☕\n\nPara que lo disfrutes calientito mientras platicamos.",
+    titulo: "Una bebida rica",
+    texto: "Vale por la bebida que tú quieras, de donde tú quieras. ☕🧋\n\nCafecito, frappé, chocolate caliente… tú escoges y yo invito, para tomárnoslo juntos mientras platicamos.",
   },
   10: {
     titulo: "Un recuerdo",
