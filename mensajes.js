@@ -40,7 +40,7 @@ const MENSAJES = {
   2: {
     vale: true,
     titulo: "Algo dulce para alguien dulce",
-    texto: "Hoy te toca tu dulce favorito. 🍬\n\nPídemelo y es tuyo. (Sí, solo uno… bueno, ya veremos.)",
+    texto: "Vale por el dulce o chocolate que se te antoje. 🍫\n\nTú me dices cuál y te lo llevo.",
   },
   3: {
     vale: true,
