@@ -28,6 +28,7 @@
       <h1>Calendario de Adviento</h1>
       <p class="saludo">Para <span id="nombre"></span> 💗</p>
       <p class="contador" id="contador" aria-live="polite"></p>
+      <button class="mis-vales" id="mis-vales" hidden></button>
     </header>
 
     <section class="rejilla" id="rejilla" aria-label="Puertas del calendario"></section>
@@ -40,12 +41,39 @@
   <dialog id="sorpresa" class="sorpresa">
     <article>
       <button class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+      <img id="s-ilus" class="ilustracion" alt="" hidden />
       <p class="dia-etiqueta" id="s-dia"></p>
       <h2 id="s-titulo"></h2>
       <img id="s-foto" alt="" hidden />
       <p class="texto" id="s-texto"></p>
       <a id="s-enlace" class="boton" target="_blank" rel="noopener" hidden></a>
       <p class="firma" id="s-firma"></p>
+
+      <div class="talon" id="s-talon" hidden>
+        <div class="perforado" aria-hidden="true"></div>
+        <div class="talon-fila">
+          <div>
+            <p class="talon-etiqueta">Cupón <span id="s-folio"></span></p>
+            <p class="talon-valido">Válido cuando tú quieras</p>
+          </div>
+          <button class="canjear" id="s-canjear">Canjear</button>
+        </div>
+        <p class="talon-nota" id="s-nota">Enséñame esta pantalla para cobrarlo.</p>
+        <div class="sello" id="s-sello" hidden>
+          <span>Canjeado</span>
+          <small id="s-sello-fecha"></small>
+        </div>
+      </div>
+    </article>
+  </dialog>
+
+  <dialog id="vales" class="sorpresa lista-vales">
+    <article>
+      <button class="cerrar" id="cerrar-vales" aria-label="Cerrar">×</button>
+      <p class="dia-etiqueta">Tu cartera</p>
+      <h2>Mis vales</h2>
+      <ul id="lista-vales"></ul>
+      <p class="talon-nota" id="vales-pendientes"></p>
     </article>
   </dialog>
 

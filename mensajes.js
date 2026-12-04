@@ -12,6 +12,9 @@
  *              Sube tus fotos a la carpeta /fotos del repositorio.
  *    enlace  → (opcional) un link: canción de Spotify, video, playlist…
  *    textoEnlace → (opcional) el texto del botón del enlace
+ *    vale    → true si es un cupón canjeable (sale con diseño de
+ *              ticket y botón "Canjear")
+ *    imagen  → (opcional) ilustración, ej. "img/dia2.webp"
  *
  *  Los textos de ejemplo son solo ideas: cámbialos por cosas
  *  de ustedes (recuerdos, chistes internos, apodos, planes).
@@ -35,36 +38,43 @@ const MENSAJES = {
       "Hoy empieza diciembre y con él 24 puertitas solo para ti.\n\nCasi todas esconden un regalito o un vale para canjear conmigo, así que guárdalos bien. 😉\n\nY la última… la del 24, es la más especial de todas, porque ese día es TU día. 🎂",
   },
   2: {
+    vale: true,
     titulo: "Algo dulce para alguien dulce",
-    texto: "Hoy te toca tu dulce favorito. 🍬\n\nPídemelo y es tuyo. (Sí, solo uno… bueno, ya veremos.)\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Hoy te toca tu dulce favorito. 🍬\n\nPídemelo y es tuyo. (Sí, solo uno… bueno, ya veremos.)",
   },
   3: {
+    vale: true,
     titulo: "Noche de peli",
-    texto: "Vale por una noche de película donde TÚ eliges todo: la peli, el lugar en el sillón y la cobija.\n\nY yo prometo no quejarme ni dormirme a la mitad. 🎬\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por una noche de película donde TÚ eliges todo: la peli, el lugar en el sillón y la cobija.\n\nY yo prometo no quejarme ni dormirme a la mitad. 🎬",
   },
   4: {
+    vale: true,
     titulo: "Vale por un antojo",
-    texto: "¿Se te antojó algo? Tú dices qué y yo voy por él. 🍟🍩🌮\n\nSin preguntas, sin \"¿segura?\".\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "¿Se te antojó algo? Tú dices qué y yo voy por él. 🍟🍩🌮\n\nSin preguntas, sin \"¿segura?\".",
   },
   5: {
     titulo: "Razón #1 por la que te quiero",
     texto: "Porque contigo hasta los días más normales se vuelven bonitos.\n\nNo necesito un plan increíble: si estás tú, ya es un buen día. 💗",
   },
   6: {
+    vale: true,
     titulo: "Vale por un postre",
-    texto: "Pastel, crepas, churros, pay… el que tú quieras. 🍰\n\nEl postre lo escoges tú; yo nada más pago y te robo una probadita.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Pastel, crepas, churros, pay… el que tú quieras. 🍰\n\nEl postre lo escoges tú; yo nada más pago y te robo una probadita.",
   },
   7: {
+    vale: true,
     titulo: "Vale por un masaje",
-    texto: "Un masaje de 20 minutos, sin prisas y sin quejarme de que me cansé de las manos. 💆‍♀️\n\nTú nada más relájate.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Un masaje de 20 minutos, sin prisas y sin quejarme de que me cansé de las manos. 💆‍♀️\n\nTú nada más relájate.",
   },
   8: {
+    vale: true,
     titulo: "Tú eliges, yo invito",
-    texto: "Vale por una salida al restaurante que tú quieras. 🍽️\n\nTú escoges el lugar, pides lo que se te antoje y yo invito. Así de fácil.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por una salida al restaurante que tú quieras. 🍽️\n\nTú escoges el lugar, pides lo que se te antoje y yo invito. Así de fácil.",
   },
   9: {
+    vale: true,
     titulo: "Un cafecito",
-    texto: "Vale por tu café (o bebida) favorito de tu lugar favorito. ☕\n\nPara que lo disfrutes calientito mientras platicamos.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por tu café (o bebida) favorito de tu lugar favorito. ☕\n\nPara que lo disfrutes calientito mientras platicamos.",
   },
   10: {
     titulo: "Un recuerdo",
@@ -72,20 +82,24 @@ const MENSAJES = {
       "Hoy no hay vale, hoy hay un recuerdo.\n\nA veces me pongo a pensar en todo lo que hemos vivido juntos: las risas, las pláticas que se nos van sin darnos cuenta, los momentos tontos que terminan siendo los mejores.\n\nGracias por cada uno de ellos. Quiero muchos más contigo. 💗",
   },
   11: {
+    vale: true,
     titulo: "Día de comer rico",
-    texto: "Vale por un día de tacos, pizza o sushi: tú decides. 🌮🍕🍣\n\n(O los tres, no te voy a juzgar.)\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por un día de tacos, pizza o sushi: tú decides. 🌮🍕🍣\n\n(O los tres, no te voy a juzgar.)",
   },
   12: {
+    vale: true,
     titulo: "Vamos al cine",
-    texto: "Vale por ir al cine a ver la película que tú quieras. 🍿\n\nIncluye palomitas grandes y que me agarres la mano en las partes de miedo.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por ir al cine a ver la película que tú quieras. 🍿\n\nIncluye palomitas grandes y que me agarres la mano en las partes de miedo.",
   },
   13: {
+    vale: true,
     titulo: "Vamos a desayunar",
-    texto: "Vale por salir a desayunar a donde tú quieras. 🥞\n\nHotcakes, chilaquiles, pan dulce… tú escoges el lugar y yo invito.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por salir a desayunar a donde tú quieras. 🥞\n\nHotcakes, chilaquiles, pan dulce… tú escoges el lugar y yo invito.",
   },
   14: {
+    vale: true,
     titulo: "Chef por un día",
-    texto: "Vale por tu comida favorita, cocinada por mí. 👨‍🍳\n\nNo prometo que quede como en restaurante, pero sí que va a llevar mucho amor (y que yo lavo los trastes).\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por tu comida favorita, cocinada por mí. 👨‍🍳\n\nNo prometo que quede como en restaurante, pero sí que va a llevar mucho amor (y que yo lavo los trastes).",
   },
   15: {
     titulo: "Razón #2 por la que te quiero",
@@ -94,32 +108,39 @@ const MENSAJES = {
     // textoEnlace: "▶︎ Nuestra canción",
   },
   16: {
+    vale: true,
     titulo: "Picnic",
-    texto: "Vale por un picnic o un día de parque, solo tú y yo. 🧺\n\nYo llevo la comida y la cobija; tú nada más llevas tu sonrisa.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por un picnic o un día de parque, solo tú y yo. 🧺\n\nYo llevo la comida y la cobija; tú nada más llevas tu sonrisa.",
   },
   17: {
+    vale: true,
     titulo: "Kit de noche de pelis",
-    texto: "Hoy te toca tu kit de pelis: palomitas, dulces y refresco. 🍿🍫🥤\n\nAhora solo falta escoger la película… y el lugarcito junto a mí.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Hoy te toca tu kit de pelis: palomitas, dulces y refresco. 🍿🍫🥤\n\nAhora solo falta escoger la película… y el lugarcito junto a mí.",
   },
   18: {
+    vale: true,
     titulo: "A donde tú quieras",
-    texto: "Vale por un día para ir a donde tú quieras. 🚗✨\n\nTú escoges el plan y yo te sigo, sin preguntas y sin peros.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por un día para ir a donde tú quieras. 🚗✨\n\nTú escoges el plan y yo te sigo, sin preguntas y sin peros.",
   },
   19: {
+    vale: true,
     titulo: "Vale por un helado",
-    texto: "Aunque haga frío, un helado nunca está de más. 🍦\n\nDel sabor que quieras y con todos los toppings.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Aunque haga frío, un helado nunca está de más. 🍦\n\nDel sabor que quieras y con todos los toppings.",
   },
   20: {
+    vale: true,
     titulo: "Siesta juntos",
-    texto: "Vale por una siesta juntos, sin alarma y sin prisas. 😴\n\nAbrazaditos hasta que nos despertemos solos.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por una siesta juntos, sin alarma y sin prisas. 😴\n\nAbrazaditos hasta que nos despertemos solos.",
   },
   21: {
+    vale: true,
     titulo: "Cena romántica",
-    texto: "Vale por una cena romántica, solo tú y yo. 🕯️🍷\n\nPonte bonita (aunque siempre lo estás) y yo me encargo de todo lo demás.\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Vale por una cena romántica, solo tú y yo. 🕯️🍷\n\nPonte bonita (aunque siempre lo estás) y yo me encargo de todo lo demás.",
   },
   22: {
+    vale: true,
     titulo: "Vale por un \"sí\"",
-    texto: "Con este vale, lo que me pidas, la respuesta es SÍ. ✅\n\n(Dentro de lo razonable… úsalo con sabiduría 😅)\n\n🎟️ Válido: cuando tú quieras\nCanjéalo enseñándome esta pantalla.",
+    texto: "Con este vale, lo que me pidas, la respuesta es SÍ. ✅\n\n(Dentro de lo razonable… úsalo con sabiduría 😅)",
   },
   23: {
     titulo: "Mañana es tu día",

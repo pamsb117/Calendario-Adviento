@@ -33,6 +33,13 @@
   const abiertas = new Set(modoPrueba ? [] : JSON.parse(localStorage.getItem(CLAVE) || "[]"));
   const guardar = () => { if (!modoPrueba) localStorage.setItem(CLAVE, JSON.stringify([...abiertas])); };
 
+  // Vales canjeados: { dia: "2026-12-05T..." }
+  const CLAVE_CANJE = `adviento-${ANIO}-canjeados`;
+  const canjeados = modoPrueba ? {} : JSON.parse(localStorage.getItem(CLAVE_CANJE) || "{}");
+  const guardarCanjes = () => { if (!modoPrueba) localStorage.setItem(CLAVE_CANJE, JSON.stringify(canjeados)); };
+  const esVale = (dia) => Boolean(MENSAJES[dia] && MENSAJES[dia].vale);
+  const fechaCorta = (iso) => new Date(iso).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
+
   // ---------- Portada ----------
   document.getElementById("anio").textContent = ANIO;
   document.getElementById("nombre").textContent = CONFIG.nombre;
@@ -53,8 +60,12 @@
     const b = document.createElement("button");
     b.className = "puerta" + (dia === 24 ? " grande" : "");
     b.dataset.dia = dia;
+    const m = MENSAJES[dia] || {};
+    const relleno = m.imagen
+      ? `<img src="${m.imagen}" alt="" loading="lazy" />`
+      : (dia === 24 ? "🎂" : "🎁");
     b.innerHTML = `
-      <span class="interior">${dia === 24 ? "🎂" : "🎁"}</span>
+      <span class="interior${m.imagen ? " con-imagen" : ""}">${relleno}<span class="marca-canje" aria-hidden="true"></span></span>
       <span class="tapa">
         <span class="num">${dia}</span>
         ${dia === 24 ? '<span class="sub">Tu cumple</span>' : ""}
@@ -73,11 +84,13 @@
       b.classList.toggle("abierta", abierta);
       b.classList.toggle("disponible", disponible && !abierta);
       b.classList.toggle("bloqueada", !disponible);
+      b.classList.toggle("canjeada", Boolean(canjeados[dia]));
       b.setAttribute(
         "aria-label",
         `Día ${dia}` + (abierta ? ", abierta" : disponible ? ", lista para abrir" : ", todavía cerrada")
       );
     }
+    pintarBotonVales();
   }
 
   function tocar(dia) {
@@ -135,12 +148,114 @@
     const a = $("s-enlace");
     if (m.enlace) { a.href = m.enlace; a.textContent = m.textoEnlace || "Abrir"; a.hidden = false; } else { a.hidden = true; }
 
+    const ilus = $("s-ilus");
+    if (m.imagen) { ilus.src = m.imagen; ilus.hidden = false; } else { ilus.removeAttribute("src"); ilus.hidden = true; }
+
+    diaActual = dia;
+    const vale = esVale(dia);
+    $("s-talon").hidden = !vale;
+    if (vale) {
+      $("s-folio").textContent = "Nº " + String(dia).padStart(2, "0");
+      pintarTalon();
+    }
+
     dlg.classList.toggle("cumple", dia === 24);
-    dlg.showModal();
+    dlg.classList.toggle("cupon", vale);
+    if (!dlg.open) dlg.showModal();
     dlg.querySelector("article").scrollTop = 0;
 
     if (dia === 24) confeti(140);
   }
+
+  // ---------- Canjear ----------
+  let diaActual = 0;
+  let confirmando = false;
+  let tConfirma;
+  const btnCanjear = $("s-canjear");
+
+  function pintarTalon() {
+    const fecha = canjeados[diaActual];
+    confirmando = false;
+    clearTimeout(tConfirma);
+    btnCanjear.hidden = Boolean(fecha);
+    btnCanjear.textContent = "Canjear";
+    btnCanjear.classList.remove("confirmar");
+    $("s-sello").hidden = !fecha;
+    $("s-talon").classList.toggle("usado", Boolean(fecha));
+    $("s-nota").textContent = fecha
+      ? "Este vale ya lo cobraste. ¡Espero que lo hayas disfrutado! 💗"
+      : "Cuando lo quieras usar, toca Canjear y enséñame la pantalla.";
+    if (fecha) $("s-sello-fecha").textContent = fechaCorta(fecha);
+  }
+
+  btnCanjear.addEventListener("click", () => {
+    if (!confirmando) {
+      confirmando = true;
+      btnCanjear.textContent = "¿Lo usamos ya? Toca otra vez";
+      btnCanjear.classList.add("confirmar");
+      tConfirma = setTimeout(pintarTalon, 4000);
+      return;
+    }
+    canjeados[diaActual] = new Date().toISOString();
+    guardarCanjes();
+    pintarTalon();
+    pintarEstados();
+    const sello = $("s-sello");
+    sello.classList.remove("golpe");
+    void sello.offsetWidth;
+    sello.classList.add("golpe");
+    if (navigator.vibrate) navigator.vibrate(40);
+    avisar("¡Canjeado! Enséñame la pantalla 💗");
+    if (!dlgVales.open) return;
+    pintarListaVales();
+  });
+
+  // ---------- Mis vales ----------
+  const dlgVales = $("vales");
+  const btnVales = $("mis-vales");
+
+  function valesAbiertos() {
+    return [...abiertas].filter(esVale).sort((a, b) => a - b);
+  }
+
+  function pintarBotonVales() {
+    const lista = valesAbiertos();
+    btnVales.hidden = lista.length === 0;
+    const usados = lista.filter((d) => canjeados[d]).length;
+    const libres = lista.length - usados;
+    btnVales.innerHTML = `<span class="icono-ticket" aria-hidden="true"></span> Mis vales · ${libres} ${libres === 1 ? "disponible" : "disponibles"}`;
+  }
+
+  function pintarListaVales() {
+    const ul = $("lista-vales");
+    ul.innerHTML = "";
+    valesAbiertos().forEach((dia) => {
+      const m = MENSAJES[dia];
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.className = "fila-vale" + (canjeados[dia] ? " usado" : "");
+      b.innerHTML = `
+        <span class="mini">${m.imagen ? `<img src="${m.imagen}" alt="" />` : "🎁"}</span>
+        <span class="info"><strong></strong><small></small></span>
+        <span class="estado">${canjeados[dia] ? "Canjeado" : "Disponible"}</span>`;
+      b.querySelector("strong").textContent = m.titulo;
+      b.querySelector("small").textContent = canjeados[dia]
+        ? `Nº ${String(dia).padStart(2, "0")} · usado el ${fechaCorta(canjeados[dia])}`
+        : `Nº ${String(dia).padStart(2, "0")} · del ${dia} de diciembre`;
+      b.addEventListener("click", () => { dlgVales.close(); mostrar(dia); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    const total = Object.keys(MENSAJES).filter(esVale).length;
+    const faltan = total - valesAbiertos().length;
+    $("vales-pendientes").textContent = faltan > 0
+      ? `Y todavía hay ${faltan} ${faltan === 1 ? "vale escondido" : "vales escondidos"} detrás de las puertas… 👀`
+      : "¡Ya descubriste todos tus vales!";
+  }
+
+  btnVales.addEventListener("click", () => { pintarListaVales(); dlgVales.showModal(); });
+  $("cerrar-vales").addEventListener("click", () => dlgVales.close());
+  dlgVales.addEventListener("click", (e) => { if (e.target === dlgVales) dlgVales.close(); });
 
   $("cerrar").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
