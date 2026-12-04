@@ -100,7 +100,7 @@ const MENSAJES = {
   14: {
     vale: true,
     titulo: "Chef por un día",
-    texto: "Vale por tu comida favorita, cocinada por mí. 👨‍🍳\n\nNo prometo que quede como en restaurante, pero sí que va a llevar mucho amor (y que yo lavo los trastes).",
+    texto: "Vale por lo que tú quieras que te cocine. 👨‍🍳\n\nTú escoges el platillo y yo me pongo el mandil. No prometo que quede como en restaurante, pero sí que va a llevar mucho amor (y que yo lavo los trastes).",
   },
   15: {
     titulo: "Razón #2 por la que te quiero",
