@@ -154,7 +154,7 @@ const MENSAJES = {
     titulo: "¡Feliz cumpleaños, mi amor!",
     texto:
       "Hoy no solo es Nochebuena: hoy es el día en que llegó al mundo la persona que más quiero.\n\n" +
-      "Admiro muchísimo tu forma de ser: lo bonita que eres por dentro, cómo haces sentir bien a los que quieres y esa luz que traes contigo a donde vas. Tienes un corazón enorme, y yo tengo la suerte de que me hayas dejado un lugarcito en él.\n\n" +
+      "Admiro muchísimo tu forma de ser: lo bonita que eres por dentro y lo hermosa que estás por fuera. Tienes un corazón enorme, y yo tengo la suerte de que me hayas dejado un lugarcito en él. Siempre, siempre de nenes chititititos, mi Dianita bebé hermosa. 💗\n\n" +
       "Deseo que este nuevo año de tu vida sea muy, muy feliz. Que se te cumpla todo lo que sueñas, que te rías mucho, y que siempre, siempre te sientas feliz conmigo.\n\n" +
       "Y te prometo algo: te amo con todo mi corazón, y te voy a amar muchísimo más cada día que pase.\n\n" +
       "Feliz cumpleaños y feliz Navidad, Dianita nena. 🎂🎄\n\n" +
