@@ -96,8 +96,8 @@ const MENSAJES = {
   },
   12: {
     vale: true,
-    titulo: "Vamos al cine",
-    texto: "Vale por ir al cine a ver la película que tú quieras. 🍿\n\nIncluye palomitas grandes y que me agarres la mano en las partes de miedo.",
+    titulo: "Flores para ti",
+    texto: "Vale por un ramo de flores. 💐\n\nPorque te mereces flores sin que sea una fecha especial, solo porque eres tú.",
   },
   13: {
     vale: true,
@@ -127,8 +127,8 @@ const MENSAJES = {
   },
   17: {
     vale: true,
-    titulo: "Kit de noche de pelis",
-    texto: "Hoy te toca tu kit de pelis: palomitas, dulces y refresco. 🍿🍫🥤\n\nAhora solo falta escoger la película… y el lugarcito junto a mí.",
+    titulo: "Noche de juegos",
+    texto: "Vale por una noche de juegos de mesa o de karaoke, solo tú y yo. 🎲🎤\n\nTú escoges el juego (o las canciones) y yo prometo dejarte ganar… bueno, a veces.",
   },
   18: {
     vale: true,
