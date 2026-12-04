@@ -143,7 +143,7 @@
     $("s-firma").textContent = CONFIG.firma || "";
 
     const img = $("s-foto");
-    if (m.foto) { img.src = m.foto; img.hidden = false; } else { img.removeAttribute("src"); img.hidden = true; }
+    if (m.foto) { img.src = m.foto; img.style.objectPosition = m.posicionFoto || ""; img.hidden = false; } else { img.removeAttribute("src"); img.hidden = true; }
 
     const a = $("s-enlace");
     if (m.enlace) { a.href = m.enlace; a.textContent = m.textoEnlace || "Abrir"; a.hidden = false; } else { a.hidden = true; }

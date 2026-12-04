@@ -9,6 +9,8 @@
  *    titulo  → el encabezado de la sorpresa
  *    texto   → el mensaje (puedes usar saltos de línea con \n)
  *    foto    → (opcional) ruta a una imagen, ej. "fotos/dia5.jpg"
+ *    posicionFoto → (opcional) qué parte de la foto se ve si se recorta,
+ *              ej. "center 70%" (más abajo) o "center top"
  *              Sube tus fotos a la carpeta /fotos del repositorio.
  *    enlace  → (opcional) un link: canción de Spotify, video, playlist…
  *    textoEnlace → (opcional) el texto del botón del enlace
@@ -62,9 +64,14 @@ const MENSAJES = {
     texto: "Pastel, crepas, churros, pay… el que tú quieras. 🍰\n\nEl postre lo escoges tú; yo nada más pago y te robo una probadita.",
   },
   7: {
-    vale: true,
-    titulo: "Vale por un masaje",
-    texto: "Un masaje de 20 minutos, sin prisas y sin quejarme de que me cansé de las manos. 💆‍♀️\n\nTú nada más relájate.",
+    titulo: "Nuestra primera Navidad",
+    texto:
+      "¿Te acuerdas de esta noche? Fue nuestra primera Navidad juntos, en 2024.\n\n" +
+      "Todo lleno de luces, gente por todos lados… y yo solo podía verte a ti. Ese abrazo debajo del árbol gigante es de mis recuerdos favoritos.\n\n" +
+      "Y también fue tu primer cumpleaños que me tocó celebrar contigo. Desde ahí diciembre es mi mes favorito, porque es tuyo.\n\n" +
+      "Este año es nuestra segunda Navidad, y quiero que sean muchísimas más. 🎄💗",
+    foto: "fotos/navidad2024.jpg",
+    posicionFoto: "center 72%",
   },
   8: {
     vale: true,
