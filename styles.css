@@ -25,7 +25,8 @@ html { background: var(--rosa-2); }
 html, body { margin: 0; min-height: 100%; }
 
 body {
-  font-family: "Nunito", system-ui, sans-serif;
+  font-family: "Quicksand", system-ui, sans-serif;
+  font-weight: 500;
   color: var(--tinta);
   background: linear-gradient(160deg, #fff0f6 0%, var(--rosa-1) 40%, var(--rosa-2) 100%) fixed;
   -webkit-tap-highlight-color: transparent;
@@ -77,11 +78,11 @@ main {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--fresa);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 h1 {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Fredoka", system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(2rem, 9vw, 2.8rem);
   line-height: 1.05;
@@ -91,7 +92,7 @@ h1 {
 }
 
 .saludo { margin: 0; font-size: 1.1rem; color: var(--tinta-suave); }
-.saludo span { color: var(--tinta); font-weight: 800; }
+.saludo span { color: var(--tinta); font-weight: 700; }
 
 .contador {
   display: inline-block;
@@ -183,7 +184,7 @@ h1 {
 .puerta .num {
   position: relative;
   z-index: 1;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Fredoka", system-ui, sans-serif;
   font-size: 1.7rem;
   font-weight: 700;
   line-height: 1;
@@ -204,7 +205,7 @@ h1 {
   position: relative;
   z-index: 1;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #fff;
@@ -308,13 +309,13 @@ h1 {
   font-size: 0.74rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--fresa);
   padding-right: 44px;
 }
 
 .sorpresa h2 {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Fredoka", system-ui, sans-serif;
   font-size: 1.7rem;
   line-height: 1.15;
   margin: 6px 0 14px;
@@ -343,13 +344,13 @@ h1 {
   box-shadow: 0 6px 18px rgba(224, 69, 123, 0.4);
   color: #fff;
   text-decoration: none;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .firma {
   margin: 22px 0 0;
-  font-family: "Fraunces", Georgia, serif;
-  font-style: italic;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.45rem;
   color: var(--tinta-suave);
 }
 
