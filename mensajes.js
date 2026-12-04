@@ -80,7 +80,7 @@ const MENSAJES = {
     titulo: "Cómo empezó todo",
     texto:
       "¿Te acuerdas? Todo empezó con una simple respuesta a tu nota de Instagram.\n\nY tú, que según tú nunca contestabas los mensajes… me contestaste a mí. 🙈 Desde ahí supe que tenía suerte.\n\nY luego vino nuestro primer viaje solitos a CDMX: caminar juntos, perdernos, comer rico y darme cuenta de que contigo cualquier lugar se siente como casa.\n\nGracias por contestar ese mensaje. Es lo mejor que me ha pasado. 💗",
-    // foto: "fotos/cdmx.jpg",
+    foto: "fotos/cdmx.jpg",
   },
   11: {
     vale: true,
