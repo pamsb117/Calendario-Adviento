@@ -127,8 +127,8 @@ const MENSAJES = {
   },
   17: {
     vale: true,
-    titulo: "Noche de juegos",
-    texto: "Vale por una noche de juegos de mesa o de karaoke, solo tú y yo. 🎲🎤\n\nTú escoges el juego (o las canciones) y yo prometo dejarte ganar… bueno, a veces.",
+    titulo: "Un lugar nuevo",
+    texto: "Vale por conocer juntos un lugar al que nunca hayamos ido. 🗺️\n\nUn museo, un pueblito, una feria o un café nuevo: tú escoges y vamos a estrenarlo juntos.",
   },
   18: {
     vale: true,
