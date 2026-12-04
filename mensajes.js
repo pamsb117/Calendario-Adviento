@@ -77,9 +77,10 @@ const MENSAJES = {
     texto: "Vale por la bebida que tú quieras, de donde tú quieras. ☕🧋\n\nCafecito, frappé, chocolate caliente… tú escoges y yo invito, para tomárnoslo juntos mientras platicamos.",
   },
   10: {
-    titulo: "Un recuerdo",
+    titulo: "Cómo empezó todo",
     texto:
-      "Hoy no hay vale, hoy hay un recuerdo.\n\nA veces me pongo a pensar en todo lo que hemos vivido juntos: las risas, las pláticas que se nos van sin darnos cuenta, los momentos tontos que terminan siendo los mejores.\n\nGracias por cada uno de ellos. Quiero muchos más contigo. 💗",
+      "¿Te acuerdas? Todo empezó con una simple respuesta a tu nota de Instagram.\n\nY tú, que según tú nunca contestabas los mensajes… me contestaste a mí. 🙈 Desde ahí supe que tenía suerte.\n\nY luego vino nuestro primer viaje solitos a CDMX: caminar juntos, perdernos, comer rico y darme cuenta de que contigo cualquier lugar se siente como casa.\n\nGracias por contestar ese mensaje. Es lo mejor que me ha pasado. 💗",
+    // foto: "fotos/cdmx.jpg",
   },
   11: {
     vale: true,
