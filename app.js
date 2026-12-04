@@ -40,6 +40,56 @@
   const esVale = (dia) => Boolean(MENSAJES[dia] && MENSAJES[dia].vale);
   const fechaCorta = (iso) => new Date(iso).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
 
+  // ---------- Gatitos ----------
+  const TRAZO = 'stroke="#8a4a68" stroke-width="2.2" stroke-linejoin="round"';
+  function gatoSVG(gorro = false) {
+    return `<svg class="gato" viewBox="0 -8 100 80" aria-hidden="true">
+      <g class="orejas">
+        <path d="M20 34 L24 6 L44 22 Z" fill="#fff7f0" ${TRAZO} />
+        <path d="M80 34 L76 6 L56 22 Z" fill="#fff7f0" ${TRAZO} />
+        <path d="M25.5 26 L27 14 L36 22 Z" fill="#ffb3cf" />
+        <path d="M74.5 26 L73 14 L64 22 Z" fill="#ffb3cf" />
+      </g>
+      <ellipse cx="50" cy="40" rx="33" ry="27" fill="#fff7f0" ${TRAZO} />
+      <path d="M44 15.5 l2 7 M50 14 v8 M56 15.5 l-2 7" stroke="#f2b88f" stroke-width="2.6" stroke-linecap="round" />
+      <g class="ojos">
+        <ellipse cx="37" cy="40" rx="4.3" ry="5.3" fill="#4a2338" />
+        <ellipse cx="63" cy="40" rx="4.3" ry="5.3" fill="#4a2338" />
+        <circle cx="38.6" cy="38" r="1.6" fill="#fff" />
+        <circle cx="64.6" cy="38" r="1.6" fill="#fff" />
+      </g>
+      <ellipse cx="28" cy="49" rx="5.5" ry="3.2" fill="#ff8fb8" opacity=".45" />
+      <ellipse cx="72" cy="49" rx="5.5" ry="3.2" fill="#ff8fb8" opacity=".45" />
+      <path d="M46.5 45.5 h7 l-3.5 3.5 z" fill="#f27aa8" stroke="#f27aa8" stroke-linejoin="round" />
+      <path d="M50 49 q-3 4.5 -7 1.5 M50 49 q3 4.5 7 1.5" fill="none" stroke="#8a4a68" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M15 43 l12 2.5 M14 51 l13 -1.5 M85 43 l-12 2.5 M86 51 l-13 -1.5" stroke="#8a4a68" stroke-width="1.2" stroke-linecap="round" opacity=".55" />
+      ${gorro ? `
+      <path d="M25 27 C30 8 58 -2 84 4 C74 8 72 14 74 21 Z" fill="#e0457b" ${TRAZO} />
+      <path d="M24 27 Q50 11 75 20" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" />
+      <circle cx="85" cy="4" r="5.5" fill="#fff" stroke="#e9c3d3" />` : ""}
+      <g fill="#fff7f0" ${TRAZO}>
+        <ellipse cx="31" cy="66" rx="11" ry="6.5" />
+        <ellipse cx="69" cy="66" rx="11" ry="6.5" />
+      </g>
+      <path d="M27.5 62.5 v4 M34.5 62.5 v4 M65.5 62.5 v4 M72.5 62.5 v4" stroke="#8a4a68" stroke-width="1.3" stroke-linecap="round" />
+    </svg>`;
+  }
+
+  // Gatito asomado arriba de las puertas, y otro en cada mensaje
+  const gatoPortada = document.createElement("button");
+  gatoPortada.className = "gato-asomado";
+  gatoPortada.setAttribute("aria-label", "Gatito");
+  gatoPortada.innerHTML = gatoSVG();
+  const miaus = ["Miau 💗", "Miau miau 🐾", "Prrrr… 😽", "¡Miau! Te quiere mucho 💗"];
+  let nMiau = 0;
+  gatoPortada.addEventListener("click", () => {
+    avisar(miaus[nMiau++ % miaus.length]);
+    gatoPortada.classList.remove("brinco");
+    void gatoPortada.offsetWidth;
+    gatoPortada.classList.add("brinco");
+  });
+  document.getElementById("sorpresa").insertAdjacentHTML("afterbegin", `<span class="gato-modal">${gatoSVG()}</span>`);
+
   // ---------- Portada ----------
   document.getElementById("anio").textContent = ANIO;
   document.getElementById("nombre").textContent = CONFIG.nombre;
@@ -48,12 +98,13 @@
   const rejilla = document.getElementById("rejilla");
   const puertas = {};
 
+  rejilla.appendChild(gatoPortada);
   ORDEN.forEach((dia) => {
     if (dia === 0) {
       const adorno = document.createElement("div");
       adorno.className = "puerta adorno";
       adorno.setAttribute("aria-hidden", "true");
-      adorno.innerHTML = `<span class="interior">🎄</span>`;
+      adorno.innerHTML = `<span class="interior">${gatoSVG(true)}</span>`;
       rejilla.appendChild(adorno);
       return;
     }
@@ -102,8 +153,9 @@
       const faltan = diasHasta(dia);
       const frases = [
         "¡Ey! Nada de hacer trampa 😜",
+        "Miau… esta todavía no 🐾",
         "Paciencia, mi amor… 🤫",
-        "Esta todavía no 🙈",
+        "El gatito dice que todavía no 😼",
       ];
       const frase = frases[dia % frases.length];
       avisar(`${frase} ${faltan === 1 ? "Se abre mañana." : `Faltan ${faltan} días.`}`);
@@ -137,7 +189,7 @@
     const r = el.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
-    const formas = ["♥", "✦", "♥", "•"];
+    const formas = ["♥", "✦", "🐾", "♥", "•"];
     const colores = ["#e0457b", "#ff8fb8", "#f3c25f", "#ffffff", "#c9a7ff"];
     for (let i = 0; i < n; i++) {
       const p = document.createElement("span");

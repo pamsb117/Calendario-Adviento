@@ -788,7 +788,7 @@ h1 {
 }
 
 /* ---------- Portada ---------- */
-.portada { position: relative; }
+.portada { position: relative; margin-bottom: 54px; }
 
 .eyebrow i {
   font-style: normal;
@@ -914,3 +914,95 @@ body::after {
   .puerta.disponible .tapa::before,
   .puerta.grande .tapa::before { display: none; }
 }
+
+/* =========================================================
+   GATITOS
+   ========================================================= */
+.rejilla { position: relative; }
+
+.gato-asomado {
+  position: absolute;
+  z-index: 3;
+  right: 4%;
+  top: 0;
+  width: 66px;
+  transform: translateY(-82%);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 6px rgba(184, 40, 92, 0.2));
+}
+.gato-asomado.brinco { animation: brinco 0.5s cubic-bezier(.3,1.5,.5,1); }
+@keyframes brinco {
+  40% { transform: translateY(-105%) rotate(-6deg); }
+  100% { transform: translateY(-82%); }
+}
+
+.gato { display: block; width: 100%; height: auto; overflow: visible; }
+.gato .ojos { transform-origin: 50% 74%; transform-box: view-box; animation: parpadeo 4.5s infinite; }
+@keyframes parpadeo {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+.gato .orejas { transform-origin: 50% 45%; transform-box: view-box; animation: orejitas 7s infinite; }
+@keyframes orejitas {
+  0%, 88%, 100% { transform: none; }
+  91% { transform: rotate(-4deg); }
+  94% { transform: rotate(3deg); }
+}
+
+/* Gatito asomándose en cada mensaje */
+.sorpresa { overflow: visible; }
+.gato-modal {
+  position: absolute;
+  z-index: 3;
+  left: 26px;
+  top: 0;
+  width: 62px;
+  transform: translateY(-80%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(184, 40, 92, 0.2));
+}
+.sorpresa[open] .gato-modal { animation: asomarse 0.7s 0.25s cubic-bezier(.3,1.4,.5,1) backwards; }
+@keyframes asomarse {
+  from { transform: translateY(-10%); opacity: 0; }
+  to   { transform: translateY(-80%); opacity: 1; }
+}
+
+/* Gatito con gorro navideño en la casilla decorativa */
+.puerta.adorno .interior { padding: 14% 12% 6%; }
+.puerta.adorno .gato { filter: drop-shadow(0 3px 4px rgba(184, 40, 92, 0.18)); }
+
+/* Gatito dormido en el pie */
+.gato-dormido { position: relative; width: 110px; margin: 0 auto 6px; }
+.gato-dormido svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gato-dormido svg ellipse:first-of-type { animation: respirar 3.2s ease-in-out infinite; transform-origin: 68px 60px; transform-box: view-box; }
+@keyframes respirar {
+  50% { transform: scaleY(1.06); }
+}
+.zzz { position: absolute; left: 4px; top: -6px; }
+.zzz i {
+  position: absolute;
+  font: 700 0.8rem "Fredoka", system-ui, sans-serif;
+  font-style: normal;
+  color: var(--fresa);
+  opacity: 0;
+  animation: zzz 3s ease-out infinite;
+}
+.zzz i:nth-child(2) { animation-delay: 1s; font-size: 0.95rem; }
+.zzz i:nth-child(3) { animation-delay: 2s; font-size: 1.1rem; }
+@keyframes zzz {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  20%  { opacity: 0.9; }
+  100% { transform: translate(-14px, -26px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gato .ojos, .gato .orejas, .zzz i, .gato-dormido svg ellipse:first-of-type { animation: none; }
+  .zzz i { opacity: 0.7; }
+  .zzz i:nth-child(2) { transform: translate(-6px, -10px); }
+  .zzz i:nth-child(3) { transform: translate(-12px, -20px); }
+  .sorpresa[open] .gato-modal { animation: none; }
+}
+.sorpresa article { border-radius: 29px; }
