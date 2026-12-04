@@ -54,7 +54,7 @@ const MENSAJES = {
   },
   5: {
     titulo: "Razón #1 por la que te quiero",
-    texto: "Porque contigo hasta los días más normales se vuelven bonitos.\n\nNo necesito un plan increíble: si estás tú, ya es un buen día. 💗",
+    texto: "Por tus ojitos.\n\nPorque cuando me miras se me olvida todo lo demás, y podría quedarme viéndolos toda la vida.\n\nAunque, siendo honesto, la lista es larguísima: me gusta todo de ti. Pero tus ojitos van primero. 💗",
   },
   6: {
     vale: true,
