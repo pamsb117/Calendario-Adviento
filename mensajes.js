@@ -111,7 +111,12 @@ const MENSAJES = {
   },
   15: {
     titulo: "Razón #2 por la que te amo",
-    texto: "Por cómo te ríes cuando algo te da mucha risa y ya no puedes parar.\n\nEs de mis cosas favoritas en el mundo. 💗\n\nY hoy te dejo nuestra canción, para que la escuches pensando en nosotros. 🎶",
+    texto:
+      "Por cómo te ríes cuando algo te da mucha risa y ya no puedes parar. Es de mis cosas favoritas en el mundo. 💗\n\n" +
+      "Como en Puerto Escondido, nuestro segundo viaje juntos, el que hicimos por nuestro aniversario: tú, yo, el mar… y tu risa. No necesito nada más para ser feliz.\n\n" +
+      "Y hoy te dejo nuestra canción, para que la escuches pensando en nosotros. 🎶",
+    foto: "fotos/puerto-escondido.jpg",
+    posicionFoto: "center 55%",
     enlace: "https://youtu.be/Or3vOfxRcr4",
     textoEnlace: "▶︎ Nuestra canción",
   },
