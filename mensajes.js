@@ -104,9 +104,9 @@ const MENSAJES = {
   },
   15: {
     titulo: "Razón #2 por la que te quiero",
-    texto: "Por cómo te ríes cuando algo te da mucha risa y ya no puedes parar.\n\nEs de mis cosas favoritas en el mundo. 💗",
-    // enlace: "https://open.spotify.com/track/...",
-    // textoEnlace: "▶︎ Nuestra canción",
+    texto: "Por cómo te ríes cuando algo te da mucha risa y ya no puedes parar.\n\nEs de mis cosas favoritas en el mundo. 💗\n\nY hoy te dejo nuestra canción, para que la escuches pensando en nosotros. 🎶",
+    enlace: "https://youtu.be/Or3vOfxRcr4",
+    textoEnlace: "▶︎ Nuestra canción",
   },
   16: {
     vale: true,
