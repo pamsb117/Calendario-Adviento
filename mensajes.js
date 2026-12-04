@@ -153,7 +153,12 @@ const MENSAJES = {
   24: {
     titulo: "¡Feliz cumpleaños, mi amor!",
     texto:
-      "Hoy no solo es Nochebuena: hoy es el día en que llegó al mundo la persona que más quiero.\n\nGracias por existir, por tu forma de ser, por cuidarme, por hacerme reír y por elegirme cada día. Admiro muchísimo la persona que eres y todo lo que logras.\n\nTe deseo un año lleno de cosas bonitas, de sueños cumplidos y de muchas risas. Y quiero estar ahí para verlo y celebrarlo contigo.\n\nTe amo. Feliz cumpleaños y feliz Navidad. 🎂🎄",
+      "Hoy no solo es Nochebuena: hoy es el día en que llegó al mundo la persona que más quiero.\n\n" +
+      "Admiro muchísimo tu forma de ser: lo bonita que eres por dentro, cómo haces sentir bien a los que quieres y esa luz que traes contigo a donde vas. Tienes un corazón enorme, y yo tengo la suerte de que me hayas dejado un lugarcito en él.\n\n" +
+      "Deseo que este nuevo año de tu vida sea muy, muy feliz. Que se te cumpla todo lo que sueñas, que te rías mucho, y que siempre, siempre te sientas feliz conmigo.\n\n" +
+      "Y te prometo algo: te amo con todo mi corazón, y te voy a amar muchísimo más cada día que pase.\n\n" +
+      "Feliz cumpleaños y feliz Navidad, Dianita nena. 🎂🎄\n\n" +
+      "P.D. Tu regalo te está esperando… búscame. 🎁",
     // foto: "fotos/cumple.jpg",
   },
 };
