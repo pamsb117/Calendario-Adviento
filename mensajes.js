@@ -22,10 +22,10 @@
 
 const CONFIG = {
   // Cómo le dices a ella (aparece en el saludo de la portada)
-  nombre: "mi amor",
+  nombre: "Dianita nena",
 
   // Tu firma al final de cada mensaje
-  firma: "Con todo mi amor 💗",
+  firma: "Con todo mi amor de nenes 💗\nAngelito nene",
 
   // Año del calendario
   anio: 2026,

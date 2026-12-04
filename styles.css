@@ -351,6 +351,8 @@ h1 {
 
 .firma {
   margin: 22px 0 0;
+  white-space: pre-line;
+  line-height: 1.25;
   font-family: "Dancing Script", cursive;
   font-size: 1.45rem;
   color: var(--tinta-suave);
