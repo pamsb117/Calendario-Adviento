@@ -96,8 +96,8 @@ const MENSAJES = {
   },
   12: {
     vale: true,
-    titulo: "Flores para ti",
-    texto: "Vale por un ramo de flores. 💐\n\nPorque te mereces flores sin que sea una fecha especial, solo porque eres tú.",
+    titulo: "Drinks juntos",
+    texto: "Vale por una tarde o noche de drinks, solo tú y yo. 🍹🥂\n\nTú escoges el lugar y lo que quieras tomar; yo invito y me encargo de que lleguemos bien a casa.",
   },
   13: {
     vale: true,
