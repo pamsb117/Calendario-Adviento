@@ -1,29 +1,54 @@
 :root {
-  --fondo: #3d0b16;
-  --fondo-2: #5b1220;
-  --crema: #fbf3e4;
-  --papel: #f4e6cc;
-  --oro: #e0b25c;
-  --oro-osc: #b5852f;
-  --pino: #1f4d3a;
-  --tinta: #2b1a12;
-  --suave: rgba(251, 243, 228, 0.72);
-  --radio: 14px;
+  --rosa-1: #fde4ee;
+  --rosa-2: #f9c9dc;
+  --rosa-3: #ff8fb8;
+  --fresa: #e0457b;
+  --fresa-osc: #b8285c;
+  --tinta: #5a2340;
+  --tinta-suave: rgba(90, 35, 64, 0.65);
+
+  /* Vidrio */
+  --vidrio: rgba(255, 255, 255, 0.28);
+  --vidrio-fuerte: rgba(255, 255, 255, 0.5);
+  --borde-vidrio: rgba(255, 255, 255, 0.7);
+  --brillo: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  --sombra: 0 8px 24px rgba(200, 60, 120, 0.18), 0 2px 6px rgba(200, 60, 120, 0.12);
+  --desenfoque: blur(18px) saturate(180%);
+
+  --radio: 22px;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
+html { background: var(--rosa-2); }
 html, body { margin: 0; min-height: 100%; }
 
 body {
   font-family: "Nunito", system-ui, sans-serif;
-  color: var(--crema);
-  background:
-    radial-gradient(120% 60% at 50% 0%, var(--fondo-2) 0%, var(--fondo) 70%) fixed,
-    var(--fondo);
+  color: var(--tinta);
+  background: linear-gradient(160deg, #fff0f6 0%, var(--rosa-1) 40%, var(--rosa-2) 100%) fixed;
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
+}
+
+/* ---------- Fondo: burbujas de color que el vidrio refracta ---------- */
+.burbujas { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.burbujas span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.85;
+  animation: flotar 18s ease-in-out infinite alternate;
+}
+.b1 { width: 70vw; height: 70vw; left: -20vw; top: -10vh; background: #ff9ec4; }
+.b2 { width: 60vw; height: 60vw; right: -20vw; top: 30vh; background: #ffc2a8; animation-delay: -6s !important; }
+.b3 { width: 55vw; height: 55vw; left: -10vw; bottom: -15vh; background: #d9b8ff; animation-delay: -12s !important; }
+.b4 { width: 40vw; height: 40vw; right: 5vw; top: -5vh; background: #ffe1ec; animation-delay: -3s !important; }
+@keyframes flotar {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(6vw, 8vh) scale(1.12); }
+  100% { transform: translate(-4vw, 4vh) scale(0.95); }
 }
 
 #nieve {
@@ -51,7 +76,7 @@ main {
   font-size: 0.78rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--oro);
+  color: var(--fresa);
   font-weight: 800;
 }
 
@@ -61,20 +86,27 @@ h1 {
   font-size: clamp(2rem, 9vw, 2.8rem);
   line-height: 1.05;
   margin: 8px 0 6px;
+  color: var(--fresa-osc);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-.saludo { margin: 0; font-size: 1.1rem; color: var(--suave); }
-.saludo span { color: var(--crema); font-weight: 800; }
+.saludo { margin: 0; font-size: 1.1rem; color: var(--tinta-suave); }
+.saludo span { color: var(--tinta); font-weight: 800; }
 
 .contador {
   display: inline-block;
-  margin: 14px 0 0;
-  padding: 6px 14px;
-  border: 1px solid rgba(224, 178, 92, 0.45);
+  margin: 16px 0 0;
+  padding: 8px 16px;
   border-radius: 999px;
   font-size: 0.85rem;
-  color: var(--oro);
+  font-weight: 700;
+  color: var(--fresa-osc);
   font-variant-numeric: tabular-nums;
+  background: var(--vidrio);
+  border: 1px solid var(--borde-vidrio);
+  box-shadow: var(--brillo), var(--sombra);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
 }
 .contador:empty { display: none; }
 
@@ -84,7 +116,7 @@ h1 {
   grid-template-columns: repeat(4, 1fr);
   grid-auto-rows: 1fr;
   grid-auto-flow: dense;
-  gap: 10px;
+  gap: 11px;
 }
 
 .puerta {
@@ -111,107 +143,140 @@ h1 {
   place-items: center;
 }
 
-/* Lo que se ve detrás de la tapa cuando ya está abierta */
+/* Lo que se ve cuando la puerta ya está abierta */
 .puerta .interior {
-  background: var(--pino);
-  box-shadow: inset 0 0 0 2px rgba(224, 178, 92, 0.35);
+  background: rgba(255, 143, 184, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 2px 10px rgba(184, 40, 92, 0.18);
   font-size: 1.6rem;
 }
-.puerta.grande .interior { font-size: 3rem; background: var(--oro-osc); }
+.puerta.grande .interior { font-size: 3rem; }
 
-/* La tapa de la puerta */
+/* La tapa: una gota de vidrio */
 .puerta .tapa {
-  background: var(--papel);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 55%),
+    var(--vidrio);
+  border: 1px solid var(--borde-vidrio);
+  box-shadow: var(--brillo), var(--sombra);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
   color: var(--tinta);
-  box-shadow: 0 2px 0 rgba(0,0,0,0.25), inset 0 0 0 2px rgba(181, 133, 47, 0.35);
   transform-origin: left center;
-  transition: transform 0.7s cubic-bezier(.2,.8,.2,1), box-shadow 0.3s;
+  transition: transform 0.7s cubic-bezier(.2,.8,.2,1), box-shadow 0.3s, opacity 0.5s;
   backface-visibility: hidden;
 }
+/* Reflejo curvo de la parte de abajo */
+.puerta .tapa::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 6%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
 .puerta .num {
+  position: relative;
+  z-index: 1;
   font-family: "Fraunces", Georgia, serif;
   font-size: 1.7rem;
   font-weight: 700;
   line-height: 1;
+  color: var(--fresa-osc);
 }
-.puerta .tapa::after { /* perilla */
-  content: "";
-  position: absolute;
-  right: 9px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  border-radius: 50%;
-  background: var(--oro-osc);
-}
-
-.puerta:nth-child(4n+1) .tapa { background: #f4e6cc; }
-.puerta:nth-child(4n+2) .tapa { background: #f1dcc0; }
-.puerta:nth-child(4n+3) .tapa { background: #f7ecd8; }
-.puerta:nth-child(4n)   .tapa { background: #efd9b6; }
 
 .puerta.grande .tapa {
-  background: linear-gradient(145deg, #f3d08a, var(--oro) 55%, var(--oro-osc)) !important;
-  flex-direction: column;
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(150deg, rgba(255, 170, 205, 0.55), rgba(224, 69, 123, 0.45));
   display: flex;
+  flex-direction: column;
   justify-content: center;
   gap: 4px;
 }
-.puerta.grande .num { font-size: 3.4rem; }
+.puerta.grande .num { font-size: 3.6rem; color: #fff; text-shadow: 0 2px 12px rgba(184, 40, 92, 0.45); }
 .puerta.grande .sub {
+  position: relative;
+  z-index: 1;
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: #fff;
 }
 
-/* Disponible para abrir: brilla un poco */
+/* Disponible para abrir: brillo que respira */
 .puerta.disponible .tapa {
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 55%),
+    var(--vidrio-fuerte);
   animation: latido 2.4s ease-in-out infinite;
 }
 @keyframes latido {
-  0%, 100% { box-shadow: 0 2px 0 rgba(0,0,0,0.25), 0 0 0 0 rgba(224,178,92,0.0); }
-  50%      { box-shadow: 0 2px 0 rgba(0,0,0,0.25), 0 0 0 4px rgba(224,178,92,0.55); }
+  0%, 100% { box-shadow: var(--brillo), var(--sombra), 0 0 0 0 rgba(255, 143, 184, 0); }
+  50%      { box-shadow: var(--brillo), var(--sombra), 0 0 0 5px rgba(255, 143, 184, 0.55); }
 }
 
-/* Bloqueada: aún no es el día */
-.puerta.bloqueada .tapa { filter: brightness(0.72) saturate(0.7); }
+/* Bloqueada: más empañada */
+.puerta.bloqueada .tapa { opacity: 0.62; }
+.puerta.bloqueada .num { opacity: 0.6; }
 .puerta.bloqueada .tapa::before {
   content: "🔒";
   position: absolute;
-  top: 6px;
-  right: 6px;
-  font-size: 0.7rem;
+  top: 7px;
+  right: 8px;
+  font-size: 0.65rem;
+  opacity: 0.7;
 }
+/* Que no se asome el regalo detrás de una puerta empañada */
+.puerta.bloqueada .interior { visibility: hidden; }
 
 /* Abierta */
-.puerta.abierta .tapa {
-  transform: rotateY(-108deg);
+.puerta.abierta .tapa { transform: rotateY(-108deg); opacity: 0.4; }
+
+.puerta:active .tapa { transform: scale(0.95); }
+.puerta.abierta:active .tapa { transform: rotateY(-108deg); }
+.puerta:focus-visible { outline: 3px solid var(--fresa); outline-offset: 3px; }
+
+/* Casilla decorativa */
+.puerta.adorno { cursor: default; }
+.puerta.adorno .interior {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px dashed rgba(255, 255, 255, 0.8);
   box-shadow: none;
+  font-size: 1.8rem;
 }
 
-.puerta:active .tapa { transform: scale(0.97); }
-.puerta.abierta:active .tapa { transform: rotateY(-108deg); }
-.puerta:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
-
-.pie { text-align: center; margin-top: 24px; font-size: 0.8rem; color: var(--suave); }
+.pie { text-align: center; margin-top: 24px; font-size: 0.8rem; color: var(--tinta-suave); }
 
 /* ---------- Modal sorpresa ---------- */
 .sorpresa {
-  border: 0;
+  border: 1px solid var(--borde-vidrio);
   padding: 0;
   width: min(92vw, 460px);
   max-height: 86vh;
-  border-radius: 22px;
-  background: var(--crema);
+  border-radius: 30px;
+  background:
+    radial-gradient(120% 60% at 15% 0%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 60%),
+    rgba(255, 240, 246, 0.62);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
   color: var(--tinta);
-  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  box-shadow: var(--brillo), 0 30px 80px rgba(184, 40, 92, 0.3);
 }
-.sorpresa::backdrop { background: rgba(20, 4, 8, 0.7); backdrop-filter: blur(3px); }
-.sorpresa[open] { animation: aparecer 0.45s cubic-bezier(.2,.9,.3,1.2); }
+.sorpresa::backdrop {
+  background: rgba(255, 190, 215, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.sorpresa[open] { animation: aparecer 0.5s cubic-bezier(.2,.9,.3,1.25); }
 @keyframes aparecer {
-  from { transform: translateY(30px) scale(0.94); opacity: 0; }
+  from { transform: translateY(30px) scale(0.92); opacity: 0; }
   to   { transform: none; opacity: 1; }
 }
 
@@ -224,14 +289,15 @@ h1 {
 
 .cerrar {
   position: absolute;
-  top: 10px;
+  top: 12px;
   right: 12px;
   width: 38px;
   height: 38px;
-  border: 0;
+  border: 1px solid var(--borde-vidrio);
   border-radius: 50%;
-  background: rgba(43, 26, 18, 0.07);
-  color: var(--tinta);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: var(--brillo);
+  color: var(--fresa-osc);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
@@ -243,7 +309,8 @@ h1 {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-weight: 800;
-  color: #a2263c;
+  color: var(--fresa);
+  padding-right: 44px;
 }
 
 .sorpresa h2 {
@@ -251,13 +318,15 @@ h1 {
   font-size: 1.7rem;
   line-height: 1.15;
   margin: 6px 0 14px;
+  color: var(--fresa-osc);
 }
 
 .sorpresa img {
   display: block;
   width: 100%;
-  border-radius: 14px;
+  border-radius: 18px;
   margin: 0 0 14px;
+  border: 1px solid var(--borde-vidrio);
 }
 
 .texto { white-space: pre-line; line-height: 1.6; font-size: 1.05rem; margin: 0; }
@@ -265,10 +334,14 @@ h1 {
 .boton {
   display: inline-block;
   margin-top: 18px;
-  padding: 12px 20px;
+  padding: 12px 22px;
   border-radius: 999px;
-  background: #a2263c;
-  color: var(--crema);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 55%),
+    var(--fresa);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 18px rgba(224, 69, 123, 0.4);
+  color: #fff;
   text-decoration: none;
   font-weight: 800;
 }
@@ -277,11 +350,15 @@ h1 {
   margin: 22px 0 0;
   font-family: "Fraunces", Georgia, serif;
   font-style: italic;
-  color: #7a5a3f;
+  color: var(--tinta-suave);
 }
 
-.sorpresa.cumple { background: linear-gradient(180deg, #fff6e3, #f8e2b8); }
-.sorpresa.cumple h2 { color: #a2263c; font-size: 2rem; }
+.sorpresa.cumple {
+  background:
+    radial-gradient(120% 60% at 15% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(170deg, rgba(255, 228, 238, 0.75), rgba(255, 170, 205, 0.6));
+}
+.sorpresa.cumple h2 { font-size: 2rem; }
 
 /* ---------- Toast ---------- */
 .toast {
@@ -293,12 +370,15 @@ h1 {
   max-width: 88vw;
   padding: 12px 18px;
   border-radius: 999px;
-  background: var(--crema);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--borde-vidrio);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
   color: var(--tinta);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.92rem;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  box-shadow: var(--brillo), var(--sombra);
   transition: transform 0.3s, opacity 0.3s;
   z-index: 10;
   pointer-events: none;
@@ -320,11 +400,12 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .burbujas span { animation: none; }
   .puerta .tapa { transition: none; }
-  .puerta.disponible .tapa { animation: none; box-shadow: 0 0 0 3px var(--oro); }
+  .puerta.disponible .tapa { animation: none; box-shadow: var(--brillo), var(--sombra), 0 0 0 3px var(--rosa-3); }
   .sorpresa[open] { animation: none; }
 }
 
-/* Casilla decorativa */
-.puerta.adorno { cursor: default; }
-.puerta.adorno .interior { background: transparent; box-shadow: inset 0 0 0 1px rgba(224,178,92,0.3); font-size: 1.8rem; }
+/* El 24 se ve especial aunque siga cerrado */
+.puerta.grande.bloqueada .tapa { opacity: 0.9; }
+.puerta.grande.bloqueada .num { opacity: 1; }

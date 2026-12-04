@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#5b1220" />
+  <meta name="theme-color" content="#f7c6d9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Adviento" />
   <title>Calendario de Adviento</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -17,13 +17,16 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="burbujas" aria-hidden="true">
+    <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
+  </div>
   <canvas id="nieve" aria-hidden="true"></canvas>
 
   <main>
     <header class="portada">
       <p class="eyebrow">Diciembre <span id="anio"></span></p>
       <h1>Calendario de Adviento</h1>
-      <p class="saludo">Para <span id="nombre"></span> 💛</p>
+      <p class="saludo">Para <span id="nombre"></span> 💗</p>
       <p class="contador" id="contador" aria-live="polite"></p>
     </header>
 

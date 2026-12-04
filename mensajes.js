@@ -22,7 +22,7 @@ const CONFIG = {
   nombre: "mi amor",
 
   // Tu firma al final de cada mensaje
-  firma: "Con todo mi amor 💛",
+  firma: "Con todo mi amor 💗",
 
   // Año del calendario
   anio: 2026,

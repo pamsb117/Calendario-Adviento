@@ -190,7 +190,7 @@
   // ---------- Confeti ----------
   function confeti(n) {
     if (reducido) return;
-    const colores = ["#e0b25c", "#a2263c", "#1f4d3a", "#fbf3e4", "#f28aa0"];
+    const colores = ["#ff8fb8", "#e0457b", "#ffd1e1", "#ffffff", "#f6c26b", "#c9a7ff"];
     setTimeout(() => {
       for (let i = 0; i < n; i++) {
         const c = document.createElement("span");
@@ -227,7 +227,7 @@
   }
   function nevar() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    ctx.fillStyle = "rgba(255,255,255,0.75)";
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
     for (const c of copos) {
       c.y += c.v;
       c.d += 0.01;
