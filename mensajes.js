@@ -163,11 +163,13 @@ const MENSAJES = {
     texto: "Vale por una siesta juntos, sin alarma y sin prisas. 😴\n\nAbrazaditos hasta que nos despertemos solos.",
   },
   21: {
+    imagen: "img/dia21.jpg",
     vale: true,
     titulo: "Cena romántica",
     texto: "Vale por una cena romántica, solo tú y yo. 🕯️🍷\n\nPonte bonita (aunque siempre lo estás) y yo me encargo de todo lo demás.",
   },
   22: {
+    imagen: "img/dia22.jpg",
     vale: true,
     titulo: "Vale por un \"sí\"",
     texto: "Con este vale, lo que me pidas, la respuesta es SÍ. ✅\n\n(Dentro de lo razonable… úsalo con sabiduría 😅)",
@@ -185,6 +187,7 @@ const MENSAJES = {
 
   // 🎂 EL GRAN DÍA — Nochebuena + su cumpleaños
   24: {
+    imagen: "img/dia24.jpg",
     titulo: "¡Feliz cumpleaños, mi amor!",
     texto:
       "Hoy no solo es Nochebuena: hoy es el día en que llegó al mundo la persona que más quiero.\n\n" +
@@ -192,7 +195,7 @@ const MENSAJES = {
       "Deseo que este nuevo año de tu vida sea muy, muy feliz. Que se te cumpla todo lo que sueñas, que te rías mucho, y que siempre, siempre te sientas feliz conmigo.\n\n" +
       "Y te prometo algo: te amo con todo mi corazón, y te voy a amar muchísimo más cada día que pase.\n\n" +
       "Feliz cumpleaños y feliz Navidad, Dianita nena. 🎂🎄\n\n" +
-      "P.D. Tu regalo te está esperando… búscame. 🎁",
+      "P.D. Hoy te toca tu regalo 🎁 y nos vamos a comer algo rico, aunque sea rapidito. Y el 26 lo festejamos como te mereces. 🥳💗",
     // foto: "fotos/cumple.jpg",
   },
 };
