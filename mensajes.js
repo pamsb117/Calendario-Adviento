@@ -16,6 +16,8 @@
  *    textoEnlace → (opcional) el texto del botón del enlace
  *    vale    → true si es un cupón canjeable (sale con diseño de
  *              ticket y botón "Canjear")
+ *    nombreVale → (opcional) nombre del vale en "Mis vales" si es
+ *              distinto del título
  *    imagen  → (opcional) ilustración, ej. "img/dia2.webp"
  *
  *  Los textos de ejemplo son solo ideas: cámbialos por cosas
@@ -159,8 +161,13 @@ const MENSAJES = {
   20: {
     imagen: "img/dia20.jpg",
     vale: true,
-    titulo: "Siesta juntos",
-    texto: "Vale por una siesta juntos, sin alarma y sin prisas. 😴\n\nAbrazaditos hasta que nos despertemos solos.",
+    titulo: "¡Feliz mes, mi amor!",
+    nombreVale: "Siesta juntos",
+    texto:
+      "Hoy cumplimos un mes más juntos 💗 y para celebrarlo te hice un ramo que no se marchita nunca. Ábrelo aquí abajo. 🌹\n\n" +
+      "Y de regalo extra, este vale: una siesta juntos, sin alarma y sin prisas. 😴 Abrazaditos hasta que nos despertemos solos.",
+    enlace: "ramo.html?v=mes",
+    textoEnlace: "🌹 Abre tu ramo",
   },
   21: {
     imagen: "img/dia21.jpg",
@@ -196,6 +203,8 @@ const MENSAJES = {
       "Y te prometo algo: te amo con todo mi corazón, y te voy a amar muchísimo más cada día que pase.\n\n" +
       "Feliz cumpleaños y feliz Navidad, Dianita nena. 🎂🎄\n\n" +
       "P.D. Hoy te toca tu regalo 🎁 y nos vamos a comer algo rico, aunque sea rapidito. Y el 26 lo festejamos como te mereces. 🥳💗",
+    enlace: "ramo.html?v=cumple",
+    textoEnlace: "🌷 Abre tu ramo de cumpleaños",
     // foto: "fotos/cumple.jpg",
   },
 };
