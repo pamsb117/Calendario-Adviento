@@ -206,7 +206,7 @@
   // [x, y, z, colores]  — las cabezas de las flores
   const DISENO = V.flor === "gerbera"
     ? { esc: 0.6, base: -2.0, cabezas: [
-        [0, 0.62, -0.05, [1, 2]], [-0.92, 0.28, 0.1, [7, 2]], [0.9, 0.32, -0.12, [6, 2]],
+        [0, 0.62, -0.05, [1, 2]], [-0.8, 0.3, 0.1, [7, 2]], [0.8, 0.34, -0.12, [6, 2]],
         [-0.4, 0.08, 0.62, [0, 1]], [0.45, 0.12, 0.58, [2, 1]], [0.1, 0.18, -0.7, [8, 7]],
       ] }
     : { esc: 0.78, base: -2.0, cabezas: [
@@ -230,7 +230,9 @@
     out[2] = fl.h[2] + R[6] * x + R[7] * y + R[8] * z;
   }
 
-  const N = Math.round(Math.min(2600, Math.max(1600, (W * H) / 130)));
+  const N = Math.round(Math.min(3000, Math.max(1900, (W * H) / 110)));
+  // Tono más claro de cada color (para la base de los pétalos)
+  const CLARO = { 0: 1, 1: 2, 2: 5, 4: 5, 5: 2, 6: 5, 7: 4, 8: 1 };
   const P = [];
   function frase() {
     const r = azar();
@@ -254,12 +256,19 @@
       const cuantos = Math.round((porFlor * cap.n * cap.largo * cap.ancho) / areaFlor);
       for (let i = 0; i < cuantos; i++) {
         const k = Math.floor(azar() * cap.n);
+        // 30% dibuja el contorno del pétalo, 10% su nervadura, el resto lo rellena
+        const modo = azar();
+        const borde = modo < 0.3, vena = !borde && modo < 0.4;
+        const u = Math.pow(azar(), borde ? 0.9 : 0.7) * 0.97 + 0.02;
+        const v = borde ? (azar() < 0.5 ? -1 : 1) * (0.9 + azar() * 0.1) : vena ? (azar() - 0.5) * 0.1 : azar() * 2 - 1;
+        let c = fl.col[azar() < 0.6 ? 0 : 1];
+        if (borde) c = fl.col[0];
+        else if (u < 0.24 && azar() < 0.75) c = CLARO[fl.col[0]] ?? c;
         const p = {
           tipo: "petalo", fl, cap,
           theta: fl.spin + ((k + (cap.medio ? 0.5 : 0)) * 2 * Math.PI) / cap.n + (azar() - 0.5) * 0.04,
-          u: Math.pow(azar(), 0.7) * 0.97 + 0.02, v: azar() * 2 - 1,
-          f: frase(), c: fl.col[azar() < 0.6 ? 0 : 1],
-          tam: 0.042 + azar() * 0.018, t0: 2.6 + fl.j * 0.15 + L * 0.3 + azar() * 1.2, dur: 1.9,
+          u, v, f: frase(), c,
+          tam: borde || vena ? 0.03 + azar() * 0.008 : 0.036 + azar() * 0.016, t0: 2.6 + fl.j * 0.15 + L * 0.3 + azar() * 1.2, dur: 1.9,
         };
         if (V.flor === "gerbera" && L === 0) p.c = fl.col[0] === 2 ? 1 : 0;
         inicio(p); P.push(p);
@@ -267,12 +276,15 @@
     });
     if (V.flor === "gerbera") {
       // Centro dorado
-      for (let i = 0; i < (N * 0.08) / FLORES.length; i++) {
-        const r = DISCO * Math.sqrt(azar()), ph = azar() * Math.PI * 2;
-        loc[0] = r * Math.cos(ph); loc[1] = 0.03 + 0.06 * (1 - (r / DISCO) ** 2); loc[2] = r * Math.sin(ph);
+      // ojo verde, anillo fresa y corona de estambres dorados un poquito levantada
+      for (let i = 0; i < (N * 0.1) / FLORES.length; i++) {
+        const zona = azar();
+        const rr = zona < 0.22 ? 0.38 * Math.sqrt(azar()) : zona < 0.45 ? 0.4 + 0.3 * azar() : 0.72 + 0.28 * azar();
+        const r = DISCO * rr, ph = azar() * Math.PI * 2;
+        loc[0] = r * Math.cos(ph); loc[1] = 0.03 + 0.06 * (1 - rr * rr) + (rr > 0.72 ? 0.025 : 0); loc[2] = r * Math.sin(ph);
         loc2[0] = loc[0] + Math.cos(ph) * 0.05; loc2[1] = loc[1]; loc2[2] = loc[2] + Math.sin(ph) * 0.05;
         aMundo(fl, loc, w1); aMundo(fl, loc2, w2);
-        const p = { tipo: "fijo", x: w1[0], y: w1[1], z: w1[2], dx: w2[0] - w1[0], dy: w2[1] - w1[1], dz: w2[2] - w1[2], f: frase(), c: r < DISCO * 0.7 ? 4 : 0, tam: 0.03, t0: 3.0 + fl.j * 0.15 + azar(), dur: 1.6 };
+        const p = { tipo: "fijo", x: w1[0], y: w1[1], z: w1[2], dx: w2[0] - w1[0], dy: w2[1] - w1[1], dz: w2[2] - w1[2], f: frase(), c: rr < 0.4 ? 3 : rr < 0.72 ? 0 : 4, tam: rr < 0.4 ? 0.022 : 0.026, t0: 3.0 + fl.j * 0.15 + azar(), dur: 1.6 };
         inicio(p); P.push(p);
       }
       // Sépalos
