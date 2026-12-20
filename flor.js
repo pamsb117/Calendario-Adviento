@@ -1,5 +1,6 @@
 /*
- * Ramos en 3D hechos de "te amo" en muchos idiomas.
+ * Ramos en 3D hechos de palabras en muchos idiomas:
+ *   el del 20 con "nena", "bebé" y "chiquita"; el del 24 con "te amo".
  *   flor.html?v=mes    → 20 de diciembre (su mes): ramo de gerberas
  *   flor.html?v=cumple → 24 de diciembre (su cumpleaños): ramo de tulipanes
  * Fases: botón → tallo → flor → te amo.
@@ -8,7 +9,7 @@
   "use strict";
 
   // ---------- "Te amo" en muchos idiomas ----------
-  const FRASES = [
+  const TE_AMO = [
     ["Español", "Te amo"], ["English", "I love you"], ["Français", "Je t'aime"], ["Italiano", "Ti amo"],
     ["Português", "Eu te amo"], ["Deutsch", "Ich liebe dich"], ["Nederlands", "Ik hou van jou"],
     ["Русский", "Я тебя люблю"], ["Українська", "Я тебе кохаю"], ["Polski", "Kocham cię"],
@@ -45,9 +46,40 @@
     ["Luganda", "Nkwagala"], ["Wolof", "Dama la nob"], ["Lingála", "Nalingi yo"], ["Hmoob", "Kuv hlub koj"],
     ["Diné bizaad", "Ayóó áníinísh'ní"], ["ייִדיש", "איך האָב דיך ליב"], ["Rumantsch", "Jau t'am"],
   ];
-  const IDIOMAS = FRASES.length;
+
+  // ---------- "Nena", "bebé", "chiquita" en muchos idiomas ----------
+  const CARINOS = [
+    ["Español", ["Nena", "Bebé", "Chiquita"]], ["English", ["Baby", "Babe", "Little one"]],
+    ["Français", ["Bébé", "Ma petite", "Ma chérie"]], ["Italiano", ["Piccola", "Bimba"]],
+    ["Português", ["Bebê", "Pequena", "Nenê"]], ["Deutsch", ["Baby", "Kleine", "Süße"]],
+    ["Nederlands", ["Schatje", "Kleintje"]], ["Català", ["Nena", "Petita"]], ["Galego", ["Nena", "Pequena"]],
+    ["Euskara", ["Laztana", "Txikia"]], ["Русский", ["Малышка", "Детка"]], ["Українська", ["Мала", "Малятко"]],
+    ["Polski", ["Maleńka", "Skarbie"]], ["Čeština", ["Zlatíčko", "Maličká"]], ["Română", ["Puiule", "Micuțo"]],
+    ["Svenska", ["Älskling", "Sötnos"]], ["Norsk", ["Vennen", "Jenta mi"]], ["Dansk", ["Skat", "Lille skat"]],
+    ["Suomi", ["Kulta", "Pikkuinen"]], ["Ελληνικά", ["Μωρό μου", "Μικρή μου"]], ["Türkçe", ["Bebeğim", "Küçüğüm"]],
+    ["العربية", ["حبيبتي", "صغيرتي"]], ["עברית", ["מותק", "קטנה שלי"]], ["فارسی", ["عزیزم", "کوچولو"]],
+    ["हिन्दी", ["जान", "गुड़िया"]], ["日本語", ["ベイビー", "おチビちゃん"]], ["한국어", ["자기야", "아가"]],
+    ["中文", ["宝贝", "小宝贝"]], ["Tiếng Việt", ["Em yêu", "Bé cưng"]], ["ไทย", ["ที่รัก", "ตัวเล็ก"]],
+    ["Bahasa Indonesia", ["Sayang", "Cantik"]], ["Tagalog", ["Mahal", "Baby ko"]], ["Kiswahili", ["Mpenzi", "Mtoto"]],
+    ["Esperanto", ["Bebo", "Etulino"]], ["Gaeilge", ["A stór", "A leanbh"]], ["Cymraeg", ["Cariad", "Bach"]],
+    ["Íslenska", ["Elskan", "Litla mín"]], ["Magyar", ["Kicsim", "Bébi"]], ["Hrvatski", ["Mala", "Bebo"]],
+    ["Српски", ["Мала", "Бебо"]], ["Български", ["Малката", "Скъпа"]], ["Lietuvių", ["Mažyte", "Brangioji"]],
+    ["Latviešu", ["Mazā", "Mīļā"]], ["Eesti", ["Kullake", "Pisike"]], ["Shqip", ["Zemër", "E vogël"]],
+    ["Հայերեն", ["Սիրելիս", "Բալիկ"]], ["ქართული", ["ჩემო პატარა", "საყვარელო"]], ["Azərbaycan", ["Balaca", "Əzizim"]],
+    ["Қазақ", ["Жаным", "Балапаным"]], ["বাংলা", ["সোনা", "বাবু"]], ["தமிழ்", ["செல்லம்", "குட்டி"]],
+    ["اردو", ["جان", "گڑیا"]], ["Malti", ["Ħelwa", "Ċkejkna"]], ["Afrikaans", ["Skattie", "Liefie"]],
+    ["isiZulu", ["Sthandwa sami"]], ["Yorùbá", ["Olólùfẹ́"]], ["Lëtzebuergesch", ["Schatz"]],
+    ["ʻŌlelo Hawaiʻi", ["Ipo"]], ["Runa Simi", ["Wawa"]],
+  ];
 
   const params = new URLSearchParams(location.search);
+  const ES_MES = params.get("v") !== "cumple";
+  // [idioma, frase, índice del idioma]
+  const FRASES = ES_MES
+    ? CARINOS.flatMap(([l, ps], i) => ps.map((t) => [l, t, i]))
+    : TE_AMO.map(([l, t], i) => [l, t, i]);
+  const IDIOMAS = ES_MES ? CARINOS.length : TE_AMO.length;
+  const ESPECIAL = ES_MES ? "Mi nena, Dianita" : "Te amo, Dianita";
   const CLAVE_PRUEBA = "angelito-7k3q"; // la misma que en app.js
   const prueba = params.get("clave") === CLAVE_PRUEBA && params.get("fecha");
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -57,7 +89,7 @@
       dia: 20,
       flor: "gerbera",
       titulo: "27 meses contigo",
-      texto: `Un ramo de gerberas hecho con "te amo" en ${IDIOMAS} idiomas… y en todos quiere decir lo mismo: que eres mi persona favorita. 🌸`,
+      texto: `Un ramo de gerberas hecho con "nena", "bebé" y "chiquita" en ${IDIOMAS} idiomas… porque en todos los idiomas eres mi nena, mi bebé y mi chiquita. 🌸`,
       tilt: 0.55, zoom: 1, encoge: 0.2,
     },
     cumple: {
@@ -125,7 +157,7 @@
   const FUENTE = `600 ${PX}px "Cormorant Garamond", Georgia, "Noto Serif", serif`;
   const ALTO = PX + 12;
   let anchos = null, anchoMax = 0;
-  function texto(fi) { return fi < 0 ? "Te amo, Dianita" : FRASES[fi][1]; }
+  function texto(fi) { return fi < 0 ? ESPECIAL : FRASES[fi][1]; }
   function atlas(ci) {
     if (!anchos) {
       ctx.font = FUENTE;
@@ -443,6 +475,7 @@
 
   let t0 = 0, tFinalMostrado = false;
   const fasesEl = [...document.querySelectorAll("#fases span")];
+  if (ES_MES) fasesEl[3].textContent = "mi nena";
   const nFrases = document.getElementById("n-frases");
   const nIdiomas = document.getElementById("n-idiomas");
   const final = document.getElementById("final");
@@ -496,7 +529,7 @@
         x = p.x; y = p.y; z = p.z; dx = p.dx; dy = p.dy; dz = p.dz;
       }
       const e = facil((t - p.t0) / p.dur);
-      if (e >= 1) { llegadas++; vistos.add(p.f < 1 ? 0 : p.f); }
+      if (e >= 1) { llegadas++; vistos.add(p.f < 0 ? 0 : FRASES[p.f][2]); }
       const flota = (1 - e) * 0.15;
       const sx = p.sx + Math.sin(t * 0.7 + i) * flota, sy = p.sy + Math.cos(t * 0.6 + i * 1.3) * flota;
       x = sx + (x - sx) * e; y = sy + (y - sy) * e; z = p.sz + (z - p.sz) * e;
