@@ -116,22 +116,37 @@
   const COLORES = ["#e0185c", "#ff4a86", "#ff8db4", "#3fcf80", "#ffc94d", "#ffe9f2", "#b48cff", "#ff8a5c", "#ff2b4a"];
   const PX = 26;
   const sprites = new Map();
+  // Un "atlas" por color: todas las frases apiladas en un solo canvas (iPhone aguanta pocos canvas).
+  const FUENTE = `600 ${PX}px "Cormorant Garamond", Georgia, "Noto Serif", serif`;
+  const ALTO = PX + 12;
+  let anchos = null, anchoMax = 0;
+  function texto(fi) { return fi < 0 ? "Te amo, Dianita" : FRASES[fi][1]; }
+  function atlas(ci) {
+    if (!anchos) {
+      ctx.font = FUENTE;
+      anchos = [];
+      for (let fi = -1; fi < FRASES.length; fi++) {
+        const w = Math.min(600, Math.ceil(ctx.measureText(texto(fi)).width) + 8);
+        anchos.push(w); anchoMax = Math.max(anchoMax, w);
+      }
+    }
+    const c = document.createElement("canvas");
+    c.width = anchoMax; c.height = ALTO * anchos.length;
+    const g = c.getContext("2d");
+    if (!g) throw new Error("sin memoria para el lienzo");
+    g.font = FUENTE;
+    g.textBaseline = "middle";
+    g.fillStyle = COLORES[ci];
+    for (let fi = -1; fi < FRASES.length; fi++) g.fillText(texto(fi), 4, (fi + 1) * ALTO + ALTO / 2);
+    return c;
+  }
+  const atlases = [];
   function sprite(fi, ci) {
     const k = fi * 16 + ci;
     let s = sprites.get(k);
     if (s) return s;
-    const texto = fi < 0 ? "Te amo, Dianita" : FRASES[fi][1];
-    const fuente = `600 ${PX}px "Cormorant Garamond", Georgia, "Noto Serif", serif`;
-    ctx.font = fuente;
-    const w = Math.ceil(ctx.measureText(texto).width) + 8;
-    const c = document.createElement("canvas");
-    c.width = w; c.height = PX + 12;
-    const g = c.getContext("2d");
-    g.font = fuente;
-    g.textBaseline = "middle";
-    g.fillStyle = COLORES[ci];
-    g.fillText(texto, 4, c.height / 2);
-    s = { c, w, h: c.height };
+    if (!atlases[ci]) atlases[ci] = atlas(ci);
+    s = { c: atlases[ci], y: (fi + 1) * ALTO, w: anchos[fi + 1], h: ALTO };
     sprites.set(k, s);
     return s;
   }
@@ -415,7 +430,7 @@
       ctx.globalAlpha = brillo * (0.5 + 0.5 * e) * (p.tipo === "petalo" ? 0.55 : 0.6);
       const co = Math.cos(a) * escala * DPR, si = Math.sin(a) * escala * DPR;
       ctx.setTransform(co, si, -si, co, px * DPR, py * DPR);
-      ctx.drawImage(s.c, -s.w / 2, -s.h / 2);
+      ctx.drawImage(s.c, 0, s.y, s.w, s.h, -s.w / 2, -s.h / 2, s.w, s.h);
     }
 
     if (llegadas !== ultimoContador) {
@@ -441,10 +456,17 @@
     document.getElementById("fases").style.opacity = "1";
   });
 
+  function mostrarError(e) {
+    const el = document.getElementById("cargando");
+    el.hidden = false;
+    el.textContent = "Ups: " + (e && e.message ? e.message : e);
+  }
   const fuente = document.fonts && document.fonts.load ? document.fonts.load(`600 ${PX}px "Cormorant Garamond"`) : Promise.resolve();
-  Promise.race([fuente, new Promise((r) => setTimeout(r, 2000))]).then(() => {
-    P.forEach((p) => sprite(p.f, p.c));
-    document.getElementById("cargando").hidden = true;
-    requestAnimationFrame(cuadro);
+  Promise.race([fuente.catch(() => {}), new Promise((r) => setTimeout(r, 2000))]).then(() => {
+    try {
+      P.forEach((p) => sprite(p.f, p.c));
+      document.getElementById("cargando").hidden = true;
+      requestAnimationFrame(cuadro);
+    } catch (e) { mostrarError(e); }
   });
 })();
