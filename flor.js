@@ -56,16 +56,16 @@
     mes: {
       dia: 20,
       flor: "gerbera",
-      titulo: "Feliz mes, mi amor",
+      titulo: "27 meses contigo",
       texto: `Un ramo de gerberas hecho con "te amo" en ${IDIOMAS} idiomas… y en todos quiere decir lo mismo: que eres mi persona favorita. 🌸`,
-      tilt: 0.55,
+      tilt: 0.55, zoom: 1, encoge: 0.2,
     },
     cumple: {
       dia: 24,
       flor: "tulipan",
       titulo: "Feliz cumpleaños, Dianita",
       texto: `Un ramo de tulipanes con "te amo" en ${IDIOMAS} idiomas, para la niña más bonita en su día. Te lo voy a seguir diciendo en todos, todos los días. 🎂🌷`,
-      tilt: 0.3,
+      tilt: 0.3, zoom: 0.84, encoge: 0.3,
     },
   };
   const tipo = VERSIONES[params.get("v")] ? params.get("v") : "mes";
@@ -209,10 +209,10 @@
         [0, 0.62, -0.05, [1, 2]], [-0.8, 0.3, 0.1, [7, 2]], [0.8, 0.34, -0.12, [6, 2]],
         [-0.4, 0.08, 0.62, [0, 1]], [0.45, 0.12, 0.58, [2, 1]], [0.1, 0.18, -0.7, [8, 7]],
       ] }
-    : { esc: 0.78, base: -2.0, cabezas: [
-        [0, 0.78, 0, [1, 2]], [-0.5, 0.5, 0.3, [8, 0]], [0.52, 0.55, -0.22, [6, 2]],
-        [-0.88, 0.16, -0.12, [7, 2]], [0.9, 0.2, 0.16, [2, 5]], [-0.28, 0.22, -0.6, [4, 7]],
-        [0.32, 0.28, 0.6, [0, 1]],
+    : { esc: 0.64, base: -2.0, cabezas: [
+        [0, 0.9, 0, [1, 2]], [-0.45, 0.66, 0.3, [8, 1]], [0.48, 0.7, -0.22, [6, 2]],
+        [-0.12, 0.62, -0.5, [5, 2]], [0.26, 0.58, 0.5, [0, 1]], [-0.86, 0.32, -0.1, [7, 4]],
+        [0.86, 0.34, 0.16, [2, 5]], [-0.5, 0.26, -0.58, [1, 2]], [0.56, 0.24, 0.56, [4, 7]],
       ] };
 
   const FLORES = DISENO.cabezas.map(([x, y, z, col], j) => {
@@ -248,7 +248,7 @@
 
   const capas = V.flor === "gerbera" ? GERBERA : TULIPAN;
   const areaFlor = capas.reduce((s, c) => s + c.n * c.largo * c.ancho, 0);
-  const porFlor = Math.round((N * (V.flor === "gerbera" ? 0.56 : 0.62)) / FLORES.length);
+  const porFlor = Math.round((N * (V.flor === "gerbera" ? 0.56 : 0.5)) / FLORES.length);
   const loc = [0, 0, 0], loc2 = [0, 0, 0], w1 = [0, 0, 0], w2 = [0, 0, 0];
 
   FLORES.forEach((fl) => {
@@ -262,7 +262,7 @@
         const u = Math.pow(azar(), borde ? 0.9 : 0.7) * 0.97 + 0.02;
         const v = borde ? (azar() < 0.5 ? -1 : 1) * (0.9 + azar() * 0.1) : vena ? (azar() - 0.5) * 0.1 : azar() * 2 - 1;
         let c = fl.col[azar() < 0.6 ? 0 : 1];
-        if (borde) c = fl.col[0];
+        if (borde) c = V.flor === "tulipan" ? CLARO[fl.col[0]] ?? fl.col[0] : fl.col[0];
         else if (u < 0.24 && azar() < 0.75) c = CLARO[fl.col[0]] ?? c;
         const p = {
           tipo: "petalo", fl, cap,
@@ -327,7 +327,7 @@
     { y: -1.15, psi: 0.3, largo: 0.85 }, { y: -1.2, psi: 2.4, largo: 0.8 }, { y: -1.3, psi: 4.2, largo: 0.75 },
     { y: -1.05, psi: 1.3, largo: 0.7 }, { y: -1.1, psi: 5.3, largo: 0.7 },
   ];
-  HOJAS.forEach((h, hi) => {
+  if (V.flor === "gerbera") HOJAS.forEach((h, hi) => {
     const el = 0.75;
     const dX = Math.cos(el) * Math.cos(h.psi), dY = Math.sin(el), dZ = Math.cos(el) * Math.sin(h.psi);
     const lX = -Math.sin(h.psi), lZ = Math.cos(h.psi);
@@ -344,13 +344,87 @@
   });
 
   // Listón que amarra el ramo
-  for (let i = 0; i < N * 0.035; i++) {
+  if (V.flor === "gerbera") for (let i = 0; i < N * 0.035; i++) {
     const ph = azar() * Math.PI * 2, y = -1.5 + (azar() - 0.5) * 0.1;
     const p = {
       tipo: "fijo", x: 0.09 * Math.cos(ph), y, z: 0.09 * Math.sin(ph), dx: -Math.sin(ph), dy: 0, dz: Math.cos(ph),
       f: frase(), c: V.flor === "gerbera" ? 1 : 4, tam: 0.034, t0: 4.6 + azar() * 0.8, dur: 1.4,
     };
     inicio(p); P.push(p);
+  }
+
+  if (V.flor === "tulipan") {
+    // Papel de regalo: cono de dos capas con la orilla de picos
+    const Y0 = -2.2, Y1 = -0.95;
+    const radio = (y) => 0.06 + 0.66 * ((y - Y0) / (Y1 - Y0));
+    [{ c: 2, n: 0.15, giro: 0, extra: 0 }, { c: 5, n: 0.07, giro: Math.PI / 5, extra: 0.1 }].forEach((capa) => {
+      for (let i = 0; i < N * capa.n; i++) {
+        const ph = azar() * Math.PI * 2;
+        const pico = Math.abs(Math.sin(2.5 * (ph + capa.giro)));
+        const top = Y1 + capa.extra + 0.22 * pico * pico;
+        const borde = azar() < 0.25;
+        const y = borde ? top - azar() * 0.03 : Y0 + (top - Y0) * Math.sqrt(azar());
+        const r = radio(Math.min(y, Y1 + 0.3)) + capa.extra * 0.4;
+        const p = {
+          tipo: "fijo", x: r * Math.cos(ph), y, z: r * Math.sin(ph),
+          dx: borde ? -Math.sin(ph) : 0.55 * Math.cos(ph), dy: borde ? 0 : 1.2, dz: borde ? Math.cos(ph) : 0.55 * Math.sin(ph),
+          f: frase(), c: capa.c, tam: borde ? 0.03 : 0.036, t0: 1.2 + azar() * 1.6, dur: 1.5,
+        };
+        inicio(p); P.push(p);
+      }
+    });
+
+    // Moño dorado al frente del papel
+    const yM = -1.62, rM = radio(yM) + 0.03;
+    const moño = (x, y, z, dx, dy, dz, tam) => {
+      const p = { tipo: "fijo", x, y, z, dx, dy, dz, f: frase(), c: 4, tam, t0: 4.4 + azar() * 1.2, dur: 1.5 };
+      inicio(p); P.push(p);
+    };
+    for (let i = 0; i < N * 0.035; i++) { // banda alrededor
+      const ph = azar() * Math.PI * 2, y = yM + (azar() - 0.5) * 0.07, r = radio(y) + 0.02;
+      moño(r * Math.cos(ph), y, r * Math.sin(ph), -Math.sin(ph), 0, Math.cos(ph), 0.03);
+    }
+    for (let i = 0; i < N * 0.05; i++) { // dos lazos
+      const lado = azar() < 0.5 ? -1 : 1, a = azar() * Math.PI * 2, rel = 0.85 + azar() * 0.15;
+      const z = lado * (0.17 + 0.16 * Math.cos(a) * rel), y = yM + 0.05 + 0.1 * Math.sin(a) * rel;
+      moño(rM + 0.05 + 0.04 * Math.sin(a), y, z, 0, Math.cos(a), -lado * Math.sin(a), 0.03);
+    }
+    for (let i = 0; i < N * 0.025; i++) { // colitas
+      const lado = azar() < 0.5 ? -1 : 1, u = azar();
+      moño(rM + 0.04 + 0.08 * u, yM - 0.42 * u, lado * (0.04 + 0.16 * u), 0, -1, lado * 0.4, 0.028);
+    }
+    for (let i = 0; i < N * 0.008; i++) { // nudo
+      const a = azar() * Math.PI * 2;
+      moño(rM + 0.06, yM + 0.05 + 0.04 * Math.sin(a), 0.04 * Math.cos(a), 0, 0, 1, 0.026);
+    }
+
+    // Hojas largas de tulipán asomándose del papel
+    [0.5, 1.9, 3.3, 4.6, 5.7].forEach((psi, hi) => {
+      const el = 1.18, largo = 1.05;
+      const dX = Math.cos(el) * Math.cos(psi), dY = Math.sin(el), dZ = Math.cos(el) * Math.sin(psi);
+      const lX = -Math.sin(psi), lZ = Math.cos(psi);
+      for (let i = 0; i < N * 0.018; i++) {
+        const u = azar(), v = azar() < 0.35 ? (azar() < 0.5 ? -1 : 1) : azar() * 2 - 1;
+        const hw = 0.09 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.1 + u)), 0.6);
+        const sal = 0.35 * u * u;
+        const p = {
+          tipo: "fijo",
+          x: (dX * largo * u) * (1 + sal) + lX * v * hw, y: -1.5 + dY * largo * u - 0.25 * u * u, z: (dZ * largo * u) * (1 + sal) + lZ * v * hw,
+          dx: dX, dy: dY - 0.5 * u, dz: dZ, f: frase(), c: 3, tam: 0.034, t0: 1.6 + hi * 0.1 + u * 0.7, dur: 1.5,
+        };
+        inicio(p); P.push(p);
+      }
+    });
+
+    // Brillitos dorados que titilan alrededor
+    for (let i = 0; i < N * 0.05; i++) {
+      const a = azar() * Math.PI * 2, r = 0.5 + azar() * 1.0, y = -0.9 + azar() * 2.4;
+      const p = {
+        tipo: "fijo", brillo: true, x: r * Math.cos(a), y, z: r * Math.sin(a), dx: 1, dy: 0, dz: 0,
+        f: azar() < 0.3 ? -1 : frase(), c: azar() < 0.6 ? 4 : 5, tam: 0.02 + azar() * 0.012, t0: 7.2 + azar() * 2.2, dur: 1.4,
+      };
+      inicio(p); P.push(p);
+    }
   }
 
   const T_BLOOM0 = 5.6, T_FINAL = 10.2;
@@ -390,7 +464,7 @@
     const tilt = 0.22 + (V.tilt - 0.22) * bProm, ct = Math.cos(tilt), stl = Math.sin(tilt);
     const D = 4.9;
     const fin = suave((t - T_FINAL + 0.4) / 1.6);
-    const F = Math.min(H * 0.21, W * 0.36) * D * (1 - 0.2 * fin);
+    const F = Math.min(H * 0.21, W * 0.36) * D * V.zoom * (1 - V.encoge * fin);
     const cx = W / 2, cy = H * (0.45 - 0.1 * fin), yc = -0.6 + 0.15 * bProm;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -439,7 +513,9 @@
       const s = sprite(p.f, p.c);
       const escala = (p.tam * k) / PX;
       const brillo = Math.max(0.18, Math.min(1, 0.95 - (rz + 0.2) * 0.4));
-      ctx.globalAlpha = brillo * (0.5 + 0.5 * e) * (p.tipo === "petalo" ? 0.55 : 0.6);
+      let alfa = brillo * (0.5 + 0.5 * e) * (p.tipo === "petalo" ? 0.55 : 0.6);
+      if (p.brillo) { const tw = Math.sin(t * 2.3 + i * 1.7); alfa *= 0.2 + 0.8 * tw * tw; }
+      ctx.globalAlpha = alfa;
       const co = Math.cos(a) * escala * DPR, si = Math.sin(a) * escala * DPR;
       ctx.setTransform(co, si, -si, co, px * DPR, py * DPR);
       ctx.drawImage(s.c, 0, s.y, s.w, s.h, -s.w / 2, -s.h / 2, s.w, s.h);

@@ -166,7 +166,7 @@ const MENSAJES = {
     texto:
       "Hoy cumplimos un mes más juntos 💗 y para celebrarlo te hice un ramo de gerberas con \"te amo\" escrito en más de 100 idiomas. Ábrelo aquí abajo. 🌸\n\n" +
       "Y de regalo extra, este vale: una siesta juntos, sin alarma y sin prisas. 😴 Abrazaditos hasta que nos despertemos solos.",
-    enlace: "flor.html?v=mes&r=5",
+    enlace: "flor.html?v=mes&r=6",
     textoEnlace: "🌸 Abre tu ramo",
   },
   21: {
@@ -203,7 +203,7 @@ const MENSAJES = {
       "Y te prometo algo: te amo con todo mi corazón, y te voy a amar muchísimo más cada día que pase.\n\n" +
       "Feliz cumpleaños y feliz Navidad, Dianita nena. 🎂🎄\n\n" +
       "P.D. Hoy te toca tu regalo 🎁 y nos vamos a comer algo rico, aunque sea rapidito. Y el 26 lo festejamos como te mereces. 🥳💗",
-    enlace: "flor.html?v=cumple&r=5",
+    enlace: "flor.html?v=cumple&r=6",
     textoEnlace: "🌷 Abre tu ramo de cumpleaños",
     // foto: "fotos/cumple.jpg",
   },
