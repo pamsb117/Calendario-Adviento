@@ -164,10 +164,10 @@ const MENSAJES = {
     titulo: "¡Feliz mes, mi amor!",
     nombreVale: "Siesta juntos",
     texto:
-      "Hoy cumplimos un mes más juntos 💗 y para celebrarlo te hice una flor con \"te amo\" escrito en más de 100 idiomas. Ábrela aquí abajo. 🌸\n\n" +
+      "Hoy cumplimos un mes más juntos 💗 y para celebrarlo te hice un ramo de gerberas con \"te amo\" escrito en más de 100 idiomas. Ábrelo aquí abajo. 🌸\n\n" +
       "Y de regalo extra, este vale: una siesta juntos, sin alarma y sin prisas. 😴 Abrazaditos hasta que nos despertemos solos.",
     enlace: "flor.html?v=mes",
-    textoEnlace: "🌸 Abre tu flor",
+    textoEnlace: "🌸 Abre tu ramo",
   },
   21: {
     imagen: "img/dia21.jpg",
@@ -204,7 +204,7 @@ const MENSAJES = {
       "Feliz cumpleaños y feliz Navidad, Dianita nena. 🎂🎄\n\n" +
       "P.D. Hoy te toca tu regalo 🎁 y nos vamos a comer algo rico, aunque sea rapidito. Y el 26 lo festejamos como te mereces. 🥳💗",
     enlace: "flor.html?v=cumple",
-    textoEnlace: "🌸 Abre tu flor de cumpleaños",
+    textoEnlace: "🌷 Abre tu ramo de cumpleaños",
     // foto: "fotos/cumple.jpg",
   },
 };

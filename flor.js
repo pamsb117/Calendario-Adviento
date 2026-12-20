@@ -1,7 +1,7 @@
 /*
- * Una gerbera en 3D hecha de "te amo" en muchos idiomas.
- *   flor.html?v=mes    → 20 de diciembre (su mes)
- *   flor.html?v=cumple → 24 de diciembre (su cumpleaños)
+ * Ramos en 3D hechos de "te amo" en muchos idiomas.
+ *   flor.html?v=mes    → 20 de diciembre (su mes): ramo de gerberas
+ *   flor.html?v=cumple → 24 de diciembre (su cumpleaños): ramo de tulipanes
  * Fases: botón → tallo → flor → te amo.
  */
 (() => {
@@ -55,23 +55,24 @@
   const VERSIONES = {
     mes: {
       dia: 20,
+      flor: "gerbera",
       titulo: "Feliz mes, mi amor",
-      texto: `Te escribí "te amo" en ${IDIOMAS} idiomas… y en todos quiere decir lo mismo: que eres mi persona favorita. 🌸`,
+      texto: `Un ramo de gerberas hecho con "te amo" en ${IDIOMAS} idiomas… y en todos quiere decir lo mismo: que eres mi persona favorita. 🌸`,
+      tilt: 0.55,
     },
     cumple: {
       dia: 24,
+      flor: "tulipan",
       titulo: "Feliz cumpleaños, Dianita",
-      texto: `Te amo en ${IDIOMAS} idiomas, y te lo voy a seguir diciendo en todos, todos los días. 🎂🌸`,
-      oro: true,
+      texto: `Un ramo de tulipanes con "te amo" en ${IDIOMAS} idiomas, para la niña más bonita en su día. Te lo voy a seguir diciendo en todos, todos los días. 🎂🌷`,
+      tilt: 0.3,
     },
   };
   const tipo = VERSIONES[params.get("v")] ? params.get("v") : "mes";
   const V = VERSIONES[tipo];
 
-  const extra = prueba ? `&fecha=${params.get("fecha")}&clave=${CLAVE_PRUEBA}` : "";
   document.getElementById("volver").href = prueba ? `./?fecha=${params.get("fecha")}&clave=${CLAVE_PRUEBA}` : "./";
   document.getElementById("volver-espera").href = document.getElementById("volver").href;
-  document.getElementById("ver-ramo").href = `ramo.html?v=${tipo}${extra}`;
 
   // ---------- ¿Ya se puede abrir? ----------
   const f = (() => {
@@ -89,7 +90,7 @@
     document.getElementById("fases").hidden = true;
     document.getElementById("espera").hidden = false;
     document.getElementById("gato-espera").innerHTML = gatoSVG(tipo === "mes" ? "naranja" : "calica");
-    document.getElementById("espera-texto").textContent = `Esta flor se abre el ${V.dia} de diciembre. 🌸`;
+    document.getElementById("espera-texto").textContent = `Este ramo florece el ${V.dia} de diciembre. 🌸`;
     return;
   }
 
@@ -111,11 +112,12 @@
   addEventListener("resize", medir);
 
   // ---------- Colores y "sprites" de cada frase ----------
-  const COLORES = ["#e0185c", "#ff4a86", "#ff8db4", "#3fcf80", "#ffc94d", "#ffe9f2"];
-  const PX = 26; // tamaño de letra del sprite
+  //            0 fresa    1 rosa     2 rosa claro 3 verde   4 oro      5 blanco   6 lila     7 coral    8 rojo
+  const COLORES = ["#e0185c", "#ff4a86", "#ff8db4", "#3fcf80", "#ffc94d", "#ffe9f2", "#b48cff", "#ff8a5c", "#ff2b4a"];
+  const PX = 26;
   const sprites = new Map();
   function sprite(fi, ci) {
-    const k = fi * 8 + ci;
+    const k = fi * 16 + ci;
     let s = sprites.get(k);
     if (s) return s;
     const texto = fi < 0 ? "Te amo, Dianita" : FRASES[fi][1];
@@ -134,27 +136,32 @@
     return s;
   }
 
-  // ---------- Geometría de la rosa ----------
-  // Gerbera: una coronita corta junto al centro y dos coronas de pétalos largos
-  const CAPAS = [
-    { n: 26, largo: 0.24, ancho: 0.045, cerrado: 0.04, abierto: 1.0, r0: 0.17, y0: 0.04 },
-    { n: 22, largo: 0.84, ancho: 0.088, cerrado: 0.07, abierto: 1.36, r0: 0.19, y0: 0.01 },
-    { n: 22, largo: 0.8, ancho: 0.088, cerrado: 0.11, abierto: 1.5, r0: 0.2, y0: -0.01 },
+  // ---------- Formas de las flores ----------
+  const GERBERA = [
+    { n: 26, largo: 0.24, ancho: 0.045, cerrado: 0.04, abierto: 1.0, r0: 0.17, y0: 0.04, forma: "tira" },
+    { n: 22, largo: 0.84, ancho: 0.088, cerrado: 0.07, abierto: 1.36, r0: 0.19, y0: 0.01, forma: "tira" },
+    { n: 22, largo: 0.8, ancho: 0.088, cerrado: 0.11, abierto: 1.5, r0: 0.2, y0: -0.01, forma: "tira", medio: true },
+  ];
+  const SEPALO = { n: 12, largo: 0.3, ancho: 0.05, cerrado: 1.9, abierto: 2.3, r0: 0.12, y0: -0.05, forma: "tira" };
+  const TULIPAN = [
+    { n: 3, largo: 0.62, ancho: 0.34, cerrado: 0.02, abierto: 0.26, r0: 0.04, y0: 0.0, forma: "copa" },
+    { n: 3, largo: 0.66, ancho: 0.36, cerrado: 0.05, abierto: 0.36, r0: 0.07, y0: -0.03, forma: "copa", medio: true },
   ];
   const DISCO = 0.19;
-  const SEPALO = { n: 12, largo: 0.3, ancho: 0.05, cerrado: 1.9, abierto: 2.3, r0: 0.12, y0: -0.05 };
 
-  // Punto de un pétalo: capa, ángulo, u (largo 0..1), v (ancho -1..1), apertura 0..1
   function puntoPetalo(cap, theta, u, v, b, out) {
     const phiBase = cap.cerrado + (cap.abierto - cap.cerrado) * b;
-    const curl = -0.35 + 0.55 * b; // cerrada: puntas hacia adentro; abierta: caen un poquito
+    const tira = cap.forma === "tira";
+    const curl = tira ? -0.35 + 0.55 * b : -0.3 + 0.45 * b;
     const phi = phiBase + curl * u * u * 0.6;
     const sp = Math.sin(phi), cp = Math.cos(phi);
     let radial = cap.r0 + cap.largo * u * sp;
     let y = cap.y0 + cap.largo * u * cp;
-    const hw = cap.ancho * Math.pow(Math.sin(Math.PI * (0.04 + 0.92 * u)), 0.35); // pétalo largo tipo tira
+    const hw = tira
+      ? cap.ancho * Math.pow(Math.sin(Math.PI * (0.04 + 0.92 * u)), 0.35)
+      : cap.ancho * Math.pow(Math.sin(Math.PI * (0.08 + 0.62 * u)), 0.8);
     const lat = v * hw * (1 - 0.35 * (1 - b));
-    const copa = v * v * hw * 0.35;
+    const copa = v * v * hw * (tira ? 0.35 : 0.6);
     radial -= copa * cp;
     y += copa * sp;
     const ct = Math.cos(theta), st = Math.sin(theta);
@@ -163,101 +170,168 @@
     out[2] = radial * st + lat * ct;
   }
 
-  const TALLO_LARGO = 2.3;
-  function puntoTallo(t, a, out) {
-    out[0] = 0.16 * t * t + 0.035 * Math.cos(a);
-    out[1] = -TALLO_LARGO * t;
-    out[2] = 0.035 * Math.sin(a);
-  }
-
-  // ---------- Partículas ----------
-  const N = Math.round(Math.min(2400, Math.max(1500, (W * H) / 140)));
-  const P = []; // cada partícula
+  // ---------- El ramo ----------
   let semilla = 11;
   const azar = () => ((semilla = (semilla * 16807) % 2147483647) / 2147483647);
 
-  function frase() {
-    const r = azar();
-    if (r < 0.06) return -1; // "Te amo, Dianita"
-    if (r < 0.1) return 0; // "Te amo"
-    return Math.floor(azar() * FRASES.length);
+  // Rotación que lleva "arriba" (0,1,0) hacia la dirección d
+  function matrizHacia(dx, dy, dz) {
+    const L = Math.hypot(dx, dy, dz); dx /= L; dy /= L; dz /= L;
+    let kx = dz, kz = -dx; const kl = Math.hypot(kx, kz);
+    if (kl < 1e-6) return [1, 0, 0, 0, 1, 0, 0, 0, 1];
+    kx /= kl; kz /= kl;
+    const c = dy, s = Math.sqrt(1 - dy * dy), t = 1 - c;
+    return [
+      c + kx * kx * t, -kz * s, kx * kz * t,
+      kz * s, c, -kx * s,
+      kx * kz * t, kx * s, c + kz * kz * t,
+    ];
   }
 
+  // [x, y, z, colores]  — las cabezas de las flores
+  const DISENO = V.flor === "gerbera"
+    ? { esc: 0.6, base: -2.0, cabezas: [
+        [0, 0.62, -0.05, [1, 2]], [-0.92, 0.28, 0.1, [7, 2]], [0.9, 0.32, -0.12, [6, 2]],
+        [-0.4, 0.08, 0.62, [0, 1]], [0.45, 0.12, 0.58, [2, 1]], [0.1, 0.18, -0.7, [8, 7]],
+      ] }
+    : { esc: 0.78, base: -2.0, cabezas: [
+        [0, 0.78, 0, [1, 2]], [-0.5, 0.5, 0.3, [8, 0]], [0.52, 0.55, -0.22, [6, 2]],
+        [-0.88, 0.16, -0.12, [7, 2]], [0.9, 0.2, 0.16, [2, 5]], [-0.28, 0.22, -0.6, [4, 7]],
+        [0.32, 0.28, 0.6, [0, 1]],
+      ] };
+
+  const FLORES = DISENO.cabezas.map(([x, y, z, col], j) => {
+    const B = DISENO.base;
+    // Inclinada hacia afuera (sin acostarse del todo)
+    const R = matrizHacia(x * 0.7, (y - B) * 1.0, z * 0.7);
+    return { j, h: [x, y, z], R, col, spin: azar() * 6.28, esc: DISENO.esc * (0.92 + azar() * 0.16) };
+  });
+
+  function aMundo(fl, l, out) {
+    const R = fl.R, e = fl.esc;
+    const x = l[0] * e, y = l[1] * e, z = l[2] * e;
+    out[0] = fl.h[0] + R[0] * x + R[1] * y + R[2] * z;
+    out[1] = fl.h[1] + R[3] * x + R[4] * y + R[5] * z;
+    out[2] = fl.h[2] + R[6] * x + R[7] * y + R[8] * z;
+  }
+
+  const N = Math.round(Math.min(2600, Math.max(1600, (W * H) / 130)));
+  const P = [];
+  function frase() {
+    const r = azar();
+    if (r < 0.06) return -1;
+    if (r < 0.1) return 0;
+    return Math.floor(azar() * FRASES.length);
+  }
   function inicio(p) {
-    // Empiezan regadas por todo el espacio, algunas muy cerca de la cámara
     p.sx = (azar() - 0.5) * 6;
     p.sy = (azar() - 0.5) * 5.5 - 0.3;
     p.sz = -2 + azar() * 5.4;
   }
 
-  // Pétalos
-  const areaTotal = CAPAS.reduce((s, c) => s + c.n * c.largo * c.ancho, 0);
-  const nPetalos = Math.round(N * 0.62);
-  CAPAS.forEach((cap, L) => {
-    const cuantos = Math.round((nPetalos * cap.n * cap.largo * cap.ancho) / areaTotal);
-    for (let i = 0; i < cuantos; i++) {
-      const k = Math.floor(azar() * cap.n);
-      const p = {
-        tipo: "petalo", cap, theta: ((k + (L === 2 ? 0.5 : 0)) * 2 * Math.PI) / cap.n + (azar() - 0.5) * 0.04,
-        u: Math.pow(azar(), 0.7) * 0.97 + 0.02, v: azar() * 2 - 1,
-        f: frase(), c: L === 0 ? 0 : (azar() < 0.55 ? 1 : 2),
-        tam: 0.045 + azar() * 0.02, t0: 2.6 + L * 0.3 + azar() * 1.4, dur: 1.9,
-      };
-      if (L > 0 && p.u < 0.25 && azar() < 0.5) p.c = 0; // base de los pétalos más intensa
-      if (V.oro && L > 0 && azar() < 0.12) p.c = 4;
-      inicio(p);
-      P.push(p);
+  const capas = V.flor === "gerbera" ? GERBERA : TULIPAN;
+  const areaFlor = capas.reduce((s, c) => s + c.n * c.largo * c.ancho, 0);
+  const porFlor = Math.round((N * (V.flor === "gerbera" ? 0.56 : 0.62)) / FLORES.length);
+  const loc = [0, 0, 0], loc2 = [0, 0, 0], w1 = [0, 0, 0], w2 = [0, 0, 0];
+
+  FLORES.forEach((fl) => {
+    capas.forEach((cap, L) => {
+      const cuantos = Math.round((porFlor * cap.n * cap.largo * cap.ancho) / areaFlor);
+      for (let i = 0; i < cuantos; i++) {
+        const k = Math.floor(azar() * cap.n);
+        const p = {
+          tipo: "petalo", fl, cap,
+          theta: fl.spin + ((k + (cap.medio ? 0.5 : 0)) * 2 * Math.PI) / cap.n + (azar() - 0.5) * 0.04,
+          u: Math.pow(azar(), 0.7) * 0.97 + 0.02, v: azar() * 2 - 1,
+          f: frase(), c: fl.col[azar() < 0.6 ? 0 : 1],
+          tam: 0.042 + azar() * 0.018, t0: 2.6 + fl.j * 0.15 + L * 0.3 + azar() * 1.2, dur: 1.9,
+        };
+        if (V.flor === "gerbera" && L === 0) p.c = fl.col[0] === 2 ? 1 : 0;
+        inicio(p); P.push(p);
+      }
+    });
+    if (V.flor === "gerbera") {
+      // Centro dorado
+      for (let i = 0; i < (N * 0.08) / FLORES.length; i++) {
+        const r = DISCO * Math.sqrt(azar()), ph = azar() * Math.PI * 2;
+        loc[0] = r * Math.cos(ph); loc[1] = 0.03 + 0.06 * (1 - (r / DISCO) ** 2); loc[2] = r * Math.sin(ph);
+        loc2[0] = loc[0] + Math.cos(ph) * 0.05; loc2[1] = loc[1]; loc2[2] = loc[2] + Math.sin(ph) * 0.05;
+        aMundo(fl, loc, w1); aMundo(fl, loc2, w2);
+        const p = { tipo: "fijo", x: w1[0], y: w1[1], z: w1[2], dx: w2[0] - w1[0], dy: w2[1] - w1[1], dz: w2[2] - w1[2], f: frase(), c: r < DISCO * 0.7 ? 4 : 0, tam: 0.03, t0: 3.0 + fl.j * 0.15 + azar(), dur: 1.6 };
+        inicio(p); P.push(p);
+      }
+      // Sépalos
+      for (let i = 0; i < (N * 0.025) / FLORES.length; i++) {
+        const k = Math.floor(azar() * SEPALO.n);
+        const p = { tipo: "petalo", fl, cap: SEPALO, theta: fl.spin + (k * 2 * Math.PI) / SEPALO.n, u: azar(), v: azar() * 2 - 1, f: frase(), c: 3, tam: 0.038, t0: 2.3 + azar() * 0.6, dur: 1.5 };
+        inicio(p); P.push(p);
+      }
     }
   });
-  // Centro de la gerbera: domito dorado con orilla rosa oscuro
-  for (let i = 0; i < N * 0.1; i++) {
-    const r = DISCO * Math.sqrt(azar()), ph = azar() * Math.PI * 2;
-    const p = {
-      tipo: "fijo", x: r * Math.cos(ph), y: 0.03 + 0.06 * (1 - (r / DISCO) ** 2), z: r * Math.sin(ph),
-      dx: Math.cos(ph), dy: 0, dz: Math.sin(ph), f: frase(), c: r < DISCO * 0.7 ? 4 : 0, tam: 0.032, t0: 3.0 + azar() * 1.2, dur: 1.6,
-    };
-    inicio(p); P.push(p);
-  }
-  // Sépalos
-  for (let i = 0; i < N * 0.03; i++) {
-    const k = Math.floor(azar() * SEPALO.n);
-    const p = { tipo: "petalo", cap: SEPALO, theta: (k * 2 * Math.PI) / SEPALO.n + 0.3, u: azar(), v: azar() * 2 - 1, f: frase(), c: 3, tam: 0.045, t0: 2.3 + azar() * 0.6, dur: 1.5 };
-    inicio(p); P.push(p);
-  }
-  // Tallo
-  const tmp = [0, 0, 0], tmp2 = [0, 0, 0];
-  for (let i = 0; i < N * 0.13; i++) {
-    const t = azar(), a = azar() * Math.PI * 2;
-    puntoTallo(t, a, tmp); puntoTallo(Math.min(1, t + 0.02), a, tmp2);
-    const p = { tipo: "fijo", x: tmp[0], y: tmp[1], z: tmp[2], dx: tmp2[0] - tmp[0], dy: tmp2[1] - tmp[1], dz: tmp2[2] - tmp[2], f: frase(), c: 3, tam: 0.045, t0: 0.9 + (1 - t) * 1.6, dur: 1.4 };
-    inicio(p); P.push(p);
-  }
-  // Hojas
-  const HOJAS = [{ t: 0.45, psi: 2.6, largo: 0.75 }, { t: 0.66, psi: -0.4, largo: 0.65 }];
-  HOJAS.forEach((h) => {
-    puntoTallo(h.t, 0, tmp);
-    const bx = tmp[0], by = tmp[1], bz = tmp[2];
-    const el = 0.55;
-    const dX = Math.cos(el) * Math.cos(h.psi), dY = Math.sin(el), dZ = Math.cos(el) * Math.sin(h.psi);
-    const lX = -Math.sin(h.psi), lZ = Math.cos(h.psi);
-    for (let i = 0; i < N * 0.07; i++) {
-      const u = azar(), v = azar() * 2 - 1;
-      const hw = 0.27 * Math.sin(Math.PI * u);
-      const px = bx + dX * h.largo * u + lX * v * hw;
-      const py = by + dY * h.largo * u - 0.3 * u * u * h.largo;
-      const pz = bz + dZ * h.largo * u + lZ * v * hw;
-      const p = { tipo: "fijo", x: px, y: py, z: pz, dx: dX, dy: dY - 0.6 * u, dz: dZ, f: frase(), c: 3, tam: 0.042, t0: 1.9 + u * 0.8 + azar() * 0.4, dur: 1.5 };
+
+  // Tallos: de la base del ramo a cada flor
+  const BASE_Y = DISENO.base;
+  FLORES.forEach((fl) => {
+    loc[0] = 0; loc[1] = -0.04; loc[2] = 0;
+    aMundo(fl, loc, w1); // donde termina el tallo
+    const bx = fl.h[0] * 0.05, bz = fl.h[2] * 0.05;
+    const cx = fl.h[0] * 0.2, cy = (BASE_Y + w1[1]) * 0.5, cz = fl.h[2] * 0.2;
+    const cuantos = (N * 0.12) / FLORES.length;
+    for (let i = 0; i < cuantos; i++) {
+      const t = azar(), a = azar() * Math.PI * 2, r = 0.022;
+      const q = (tt, o) => {
+        const m = 1 - tt;
+        o[0] = m * m * bx + 2 * m * tt * cx + tt * tt * w1[0];
+        o[1] = m * m * BASE_Y + 2 * m * tt * cy + tt * tt * w1[1];
+        o[2] = m * m * bz + 2 * m * tt * cz + tt * tt * w1[2];
+      };
+      q(t, loc); q(Math.min(1, t + 0.02), loc2);
+      const p = {
+        tipo: "fijo", x: loc[0] + r * Math.cos(a), y: loc[1], z: loc[2] + r * Math.sin(a),
+        dx: loc2[0] - loc[0], dy: loc2[1] - loc[1], dz: loc2[2] - loc[2], f: frase(), c: 3, tam: 0.04,
+        t0: 0.9 + t * 1.5 + fl.j * 0.05, dur: 1.4,
+      };
       inicio(p); P.push(p);
     }
   });
 
-  // Fijamos los sprites antes de empezar
-  const T_BLOOM0 = 5.6, T_BLOOM1 = 9.2, T_FINAL = 9.8;
+  // Hojas que salen de la parte de abajo del ramo
+  const HOJAS = [
+    { y: -1.15, psi: 0.3, largo: 0.85 }, { y: -1.2, psi: 2.4, largo: 0.8 }, { y: -1.3, psi: 4.2, largo: 0.75 },
+    { y: -1.05, psi: 1.3, largo: 0.7 }, { y: -1.1, psi: 5.3, largo: 0.7 },
+  ];
+  HOJAS.forEach((h, hi) => {
+    const el = 0.75;
+    const dX = Math.cos(el) * Math.cos(h.psi), dY = Math.sin(el), dZ = Math.cos(el) * Math.sin(h.psi);
+    const lX = -Math.sin(h.psi), lZ = Math.cos(h.psi);
+    for (let i = 0; i < (N * 0.09) / HOJAS.length; i++) {
+      const u = azar(), v = azar() * 2 - 1;
+      const hw = 0.2 * Math.sin(Math.PI * u);
+      const p = {
+        tipo: "fijo",
+        x: dX * h.largo * u + lX * v * hw, y: h.y + dY * h.largo * u - 0.35 * u * u * h.largo, z: dZ * h.largo * u + lZ * v * hw,
+        dx: dX, dy: dY - 0.7 * u, dz: dZ, f: frase(), c: 3, tam: 0.04, t0: 1.8 + hi * 0.12 + u * 0.6, dur: 1.5,
+      };
+      inicio(p); P.push(p);
+    }
+  });
+
+  // Listón que amarra el ramo
+  for (let i = 0; i < N * 0.035; i++) {
+    const ph = azar() * Math.PI * 2, y = -1.5 + (azar() - 0.5) * 0.1;
+    const p = {
+      tipo: "fijo", x: 0.09 * Math.cos(ph), y, z: 0.09 * Math.sin(ph), dx: -Math.sin(ph), dy: 0, dz: Math.cos(ph),
+      f: frase(), c: V.flor === "gerbera" ? 1 : 4, tam: 0.034, t0: 4.6 + azar() * 0.8, dur: 1.4,
+    };
+    inicio(p); P.push(p);
+  }
+
+  const T_BLOOM0 = 5.6, T_FINAL = 10.2;
   const total = P.length;
   document.getElementById("t-frases").textContent = total.toLocaleString("es-MX");
   document.getElementById("t-idiomas").textContent = IDIOMAS;
 
-  // ---------- Cámara ----------
+  // ---------- Animación ----------
   const facil = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3));
   const suave = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
@@ -266,31 +340,31 @@
   const nFrases = document.getElementById("n-frases");
   const nIdiomas = document.getElementById("n-idiomas");
   const final = document.getElementById("final");
+  const aperturas = FLORES.map(() => 0);
 
   function fase(t) {
-    if (t < 2.6) return t < 0.9 ? 0 : 1;
-    if (t < T_BLOOM0) return 1;
+    if (t < 0.9) return 0;
+    if (t < T_BLOOM0) return t < 2.6 ? 1 : 0;
     if (t < T_FINAL) return 2;
     return 3;
   }
 
-  const pos = [0, 0, 0], pos2 = [0, 0, 0];
   let ultimoContador = -1;
 
   function cuadro(ms) {
     if (!t0) t0 = ms;
     const t = (ms - t0) / 1000 + (reducido ? 30 : 0);
-    const b = suave((t - T_BLOOM0) / (T_BLOOM1 - T_BLOOM0));
+    let bProm = 0;
+    FLORES.forEach((fl, j) => { aperturas[j] = suave((t - T_BLOOM0 - j * 0.22) / 3.2); bProm += aperturas[j]; });
+    bProm /= FLORES.length;
 
-    // Cámara: gira lento alrededor de la flor
-    const ang = 0.6 + t * 0.22;
+    const ang = 0.4 + t * 0.2;
     const ca = Math.cos(ang), sa = Math.sin(ang);
-    const tilt = 0.28 + 0.42 * b, ct = Math.cos(tilt), stl = Math.sin(tilt);
-    const D = 4.7;
-    // Al final la flor sube y se achica un poco para dejar espacio al mensaje
+    const tilt = 0.22 + (V.tilt - 0.22) * bProm, ct = Math.cos(tilt), stl = Math.sin(tilt);
+    const D = 4.9;
     const fin = suave((t - T_FINAL + 0.4) / 1.6);
-    const F = Math.min(H * 0.2, W * 0.46) * D * (1 - 0.26 * fin);
-    const cx = W / 2, cy = H * (0.44 - 0.1 * fin), yc = -0.55 + 0.15 * b;
+    const F = Math.min(H * 0.21, W * 0.36) * D * (1 - 0.2 * fin);
+    const cx = W / 2, cy = H * (0.45 - 0.1 * fin), yc = -0.6 + 0.15 * bProm;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalCompositeOperation = "source-over";
@@ -304,24 +378,23 @@
 
     for (let i = 0; i < total; i++) {
       const p = P[i];
-      // Posición final (y su dirección, para orientar el texto)
       let x, y, z, dx, dy, dz;
       if (p.tipo === "petalo") {
-        puntoPetalo(p.cap, p.theta, p.u, p.v, b, pos);
-        puntoPetalo(p.cap, p.theta, Math.min(1, p.u + 0.04), p.v, b, pos2);
-        x = pos[0]; y = pos[1]; z = pos[2];
-        dx = pos2[0] - x; dy = pos2[1] - y; dz = pos2[2] - z;
+        const b = aperturas[p.fl.j];
+        puntoPetalo(p.cap, p.theta, p.u, p.v, b, loc);
+        puntoPetalo(p.cap, p.theta, Math.min(1, p.u + 0.04), p.v, b, loc2);
+        aMundo(p.fl, loc, w1); aMundo(p.fl, loc2, w2);
+        x = w1[0]; y = w1[1]; z = w1[2];
+        dx = w2[0] - x; dy = w2[1] - y; dz = w2[2] - z;
       } else {
         x = p.x; y = p.y; z = p.z; dx = p.dx; dy = p.dy; dz = p.dz;
       }
       const e = facil((t - p.t0) / p.dur);
       if (e >= 1) { llegadas++; vistos.add(p.f < 1 ? 0 : p.f); }
-      // Mientras vuela, flota un poquito
       const flota = (1 - e) * 0.15;
       const sx = p.sx + Math.sin(t * 0.7 + i) * flota, sy = p.sy + Math.cos(t * 0.6 + i * 1.3) * flota;
       x = sx + (x - sx) * e; y = sy + (y - sy) * e; z = p.sz + (z - p.sz) * e;
 
-      // Rotar con la cámara
       const rx = x * ca - z * sa, rz0 = x * sa + z * ca;
       const ry0 = y - yc;
       const ry = ry0 * ct - rz0 * stl, rz = ry0 * stl + rz0 * ct;
@@ -338,21 +411,20 @@
       if (a > Math.PI / 2) a -= Math.PI; else if (a < -Math.PI / 2) a += Math.PI;
       const s = sprite(p.f, p.c);
       const escala = (p.tam * k) / PX;
-      const brillo = Math.max(0.18, Math.min(1, 0.95 - (rz + 0.2) * 0.42));
-      ctx.globalAlpha = brillo * (0.5 + 0.5 * e) * (p.tipo === "petalo" ? 0.5 : 0.6);
+      const brillo = Math.max(0.18, Math.min(1, 0.95 - (rz + 0.2) * 0.4));
+      ctx.globalAlpha = brillo * (0.5 + 0.5 * e) * (p.tipo === "petalo" ? 0.55 : 0.6);
       const co = Math.cos(a) * escala * DPR, si = Math.sin(a) * escala * DPR;
       ctx.setTransform(co, si, -si, co, px * DPR, py * DPR);
       ctx.drawImage(s.c, -s.w / 2, -s.h / 2);
     }
 
-    // Contadores y fases
     if (llegadas !== ultimoContador) {
       ultimoContador = llegadas;
       nFrases.textContent = llegadas.toLocaleString("es-MX");
       nIdiomas.textContent = Math.min(IDIOMAS, vistos.size);
     }
     const fa = fase(t);
-    fasesEl.forEach((el, j) => { el.classList.toggle("activa", j === fa); el.classList.toggle("hecha", j < fa); });
+    fasesEl.forEach((el, j) => { el.classList.toggle("activa", j === fa); el.classList.toggle("hecha", j < fa && !(fa === 1 && j === 0)); });
 
     if (t >= T_FINAL && !tFinalMostrado) {
       tFinalMostrado = true;
@@ -362,15 +434,13 @@
     requestAnimationFrame(cuadro);
   }
 
-  function reiniciar() {
+  document.getElementById("otra-vez").addEventListener("click", () => {
     t0 = 0;
     tFinalMostrado = false;
     final.classList.remove("visible");
     document.getElementById("fases").style.opacity = "1";
-  }
-  document.getElementById("otra-vez").addEventListener("click", reiniciar);
+  });
 
-  // Espera la letra (máx. 2 s) y prepara los sprites para que no se trabe
   const fuente = document.fonts && document.fonts.load ? document.fonts.load(`600 ${PX}px "Cormorant Garamond"`) : Promise.resolve();
   Promise.race([fuente, new Promise((r) => setTimeout(r, 2000))]).then(() => {
     P.forEach((p) => sprite(p.f, p.c));
