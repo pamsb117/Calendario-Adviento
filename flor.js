@@ -70,6 +70,9 @@
   };
   const tipo = VERSIONES[params.get("v")] ? params.get("v") : "mes";
   const V = VERSIONES[tipo];
+  // El ramo del cumple va sobre fondo rosita claro
+  const CLARO_FONDO = tipo === "cumple";
+  if (CLARO_FONDO) document.documentElement.classList.add("claro");
 
   document.getElementById("volver").href = prueba ? `./?fecha=${params.get("fecha")}&clave=${CLAVE_PRUEBA}` : "./";
   document.getElementById("volver-espera").href = document.getElementById("volver").href;
@@ -113,7 +116,9 @@
 
   // ---------- Colores y "sprites" de cada frase ----------
   //            0 fresa    1 rosa     2 rosa claro 3 verde   4 oro      5 blanco   6 lila     7 coral    8 rojo
-  const COLORES = ["#e0185c", "#ff4a86", "#ff8db4", "#3fcf80", "#ffc94d", "#ffe9f2", "#b48cff", "#ff8a5c", "#ff2b4a"];
+  const COLORES = CLARO_FONDO
+    ? ["#c80f4f", "#e62e74", "#f2679a", "#249a5a", "#d39a12", "#e7a6c0", "#8457d8", "#ec6434", "#d4183a"]
+    : ["#e0185c", "#ff4a86", "#ff8db4", "#3fcf80", "#ffc94d", "#ffe9f2", "#b48cff", "#ff8a5c", "#ff2b4a"];
   const PX = 26;
   const sprites = new Map();
   // Un "atlas" por color: todas las frases apiladas en un solo canvas (iPhone aguanta pocos canvas).
@@ -470,9 +475,9 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
-    ctx.fillStyle = "#07030a";
+    ctx.fillStyle = CLARO_FONDO ? "#fff3f7" : "#07030a";
     ctx.fillRect(0, 0, lienzo.width, lienzo.height);
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = CLARO_FONDO ? "source-over" : "lighter";
 
     let llegadas = 0;
     const vistos = new Set();
@@ -515,6 +520,7 @@
       const brillo = Math.max(0.18, Math.min(1, 0.95 - (rz + 0.2) * 0.4));
       let alfa = brillo * (0.5 + 0.5 * e) * (p.tipo === "petalo" ? 0.55 : 0.6);
       if (p.brillo) { const tw = Math.sin(t * 2.3 + i * 1.7); alfa *= 0.2 + 0.8 * tw * tw; }
+      if (CLARO_FONDO) alfa = Math.min(1, alfa * 1.75);
       ctx.globalAlpha = alfa;
       const co = Math.cos(a) * escala * DPR, si = Math.sin(a) * escala * DPR;
       ctx.setTransform(co, si, -si, co, px * DPR, py * DPR);

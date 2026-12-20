@@ -107,6 +107,29 @@
     .espera h1 { margin: 0 0 8px; color: #ffb3cf; }
     .espera p { margin: 0 0 18px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.2rem; }
     .espera .gato { width: 90px; margin: 0 auto 10px; display: block; }
+    /* Versión clara (ramo del cumple) */
+    html.claro, html.claro body { background: #fff3f7; color: #5a2540; }
+    .claro .vineta { background: radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(255, 182, 208, 0.5)); }
+    .claro .hud { text-shadow: 0 0 10px rgba(255, 255, 255, 0.9); }
+    .claro .hud small { color: rgba(140, 40, 85, 0.6); }
+    .claro .hud b { color: #b3245c; }
+    .claro .hud b span { color: rgba(140, 40, 85, 0.45); }
+    .claro .fases { color: rgba(140, 40, 85, 0.35); }
+    .claro .fases span.activa { color: #b3245c; }
+    .claro .fases span.hecha { color: rgba(140, 40, 85, 0.7); }
+    .claro .cargando { color: rgba(140, 40, 85, 0.6); }
+    .claro .final {
+      background: linear-gradient(170deg, rgba(255, 255, 255, 0.78), rgba(255, 228, 238, 0.86));
+      border-color: rgba(224, 69, 123, 0.25);
+      box-shadow: 0 20px 50px rgba(200, 60, 110, 0.22);
+    }
+    .claro .final h1 { color: #c2185b; text-shadow: none; }
+    .claro .final p { color: #5a2540; }
+    .claro .final .firma { color: #d63f78; }
+    .claro .botones a, .claro .botones button { color: #b3245c; border-color: rgba(224, 69, 123, 0.35); background: rgba(224, 69, 123, 0.08); }
+    .claro .botones .principal { color: #fff; background: #e0457b; }
+    .claro .espera h1 { color: #c2185b; }
+
   </style>
 </head>
 <body>
@@ -149,8 +172,8 @@
       if (el) { el.hidden = false; el.textContent = "Ups: " + e.message; }
     });
   </script>
-  <script src="mensajes.js?r=6"></script>
-  <script src="gatos.js?r=6"></script>
-  <script src="flor.js?r=6"></script>
+  <script src="mensajes.js?r=7"></script>
+  <script src="gatos.js?r=7"></script>
+  <script src="flor.js?r=7"></script>
 </body>
 </html>
