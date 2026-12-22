@@ -300,7 +300,7 @@ function crearTulipanes(opciones) {
       ctx.globalAlpha = caraAtras ? 0.5 : 0.92;
       ctx.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
       const sp = sprite(p.f, p.c);
-      ctx.drawImage(sp.c, 0, sp.y, sp.w, sp.h, -sp.w / 2, -sp.h / 2, sp.w, sp.h);
+      ctx.drawImage(sp.c, sp.x, sp.y, sp.w, sp.h, -sp.w / 2, -sp.h / 2, sp.w, sp.h);
     }
   }
 
@@ -479,7 +479,7 @@ function crearTulipanes(opciones) {
       ctx.globalAlpha = (0.2 + 0.68 * e) * lim(t / 0.8);
       ctx.setTransform(co * g + m[0] * e, si * g + m[1] * e, -si * g + m[2] * e, co * g + m[3] * e, q0[0] * dpr * g + m[4] * e, q0[1] * dpr * g + m[5] * e);
       const sp = sprite(p.f, p.c);
-      ctx.drawImage(sp.c, 0, sp.y, sp.w, sp.h, -sp.w / 2, -sp.h / 2, sp.w, sp.h);
+      ctx.drawImage(sp.c, sp.x, sp.y, sp.w, sp.h, -sp.w / 2, -sp.h / 2, sp.w, sp.h);
     }
   }
 

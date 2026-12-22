@@ -25,7 +25,7 @@
     ["नेपाली", "म तिमीलाई माया गर्छु"], ["සිංහල", "මම ඔයාට ආදරෙයි"], ["中文", "我爱你"], ["日本語", "愛してる"],
     ["한국어", "사랑해"], ["ไทย", "ฉันรักเธอ"], ["Tiếng Việt", "Anh yêu em"], ["Bahasa Indonesia", "Aku cinta kamu"],
     ["Bahasa Melayu", "Saya cintakan awak"], ["Filipino", "Mahal kita"], ["Kiswahili", "Nakupenda"],
-    ["Yorùbá", "Mo nífẹ̀ẹ́ rẹ"], ["Igbo", "A hụrụ m gị n'anya"], ["Hausa", "Ina son ka"], ["isiZulu", "Ngiyakuthanda"],
+    ["Yorùbá", "Mo nífẹ̀ẹ́ rẹ"], ["Igbo", "A hụrụ m gị n'anya"], ["Hausa", "Ina son ki"], ["isiZulu", "Ngiyakuthanda"],
     ["isiXhosa", "Ndiyakuthanda"], ["Afrikaans", "Ek het jou lief"], ["አማርኛ", "እወድሻለሁ"], ["Soomaali", "Waan ku jeclahay"],
     ["Malagasy", "Tiako ianao"], ["ʻŌlelo Hawaiʻi", "Aloha au iā ʻoe"], ["Te reo Māori", "Kei te aroha au ki a koe"],
     ["Gagana Samoa", "Ou te alofa ia te oe"], ["Esperanto", "Mi amas vin"], ["Latina", "Te amo"],
@@ -45,6 +45,44 @@
     ["chiShona", "Ndinokuda"], ["Sesotho", "Ke a o rata"], ["Setswana", "Ke a go rata"], ["Kinyarwanda", "Ndagukunda"],
     ["Luganda", "Nkwagala"], ["Wolof", "Dama la nob"], ["Lingála", "Nalingi yo"], ["Hmoob", "Kuv hlub koj"],
     ["Diné bizaad", "Ayóó áníinísh'ní"], ["ייִדיש", "איך האָב דיך ליב"], ["Rumantsch", "Jau t'am"],
+    ["Беларуская", "Я цябе кахаю"], ["Bosanski", "Volim te"], ["Nynorsk", "Eg elskar deg"], ["Scots", "A luve ye"],
+    ["Asturianu", "Quiérote"], ["Sardu", "T'istimo"], ["Sicilianu", "Ti amu"], ["Napulitano", "Te voglio bene"],
+    ["Vèneto", "Te vojo ben"], ["Lombard", "Te vœuri ben"], ["Piemontèis", "It veuj bin"], ["Furlan", "Ti vuei ben"],
+    ["Lìgure", "Te veuggio ben"], ["Gaelg", "Ta graih aym ort"], ["Kernewek", "My a'th kar"],
+    ["Walon", "Dji t' voe voltî"], ["Plattdüütsch", "Ik heff di leev"], ["Schwyzerdütsch", "I liebe di"],
+    ["Boarisch", "I mog di"], ["Limburgs", "Ich hou van dich"], ["West-Vlams", "'k zie je geern"],
+    ["Kaszëbsczi", "Jô cë kòchóm"], ["Ślōnski", "Przaja Ci"], ["Hornjoserbsce", "Lubuju će"],
+    ["Dolnoserbski", "Lubujom śi"], ["Русиньскый", "Я тя люблю"], ["Latgaļu", "Es tevi mīļoju"],
+    ["Romani", "Kamav tut"], ["Ladino", "Te kero bien"], ["Davvisámegiella", "Mun ráhkistan du"],
+    ["Interlingua", "Io te ama"], ["Ido", "Me amas tu"], ["Volapük", "Löfob oli"],
+    ["Lingua Franca Nova", "Me ama tu"], ["Toki Pona", "mi olin e sina"], ["ئۇيغۇرچە", "مەن سېنى سۆيىمەن"],
+    ["Türkmençe", "Men seni söýýärin"], ["Qırımtatarca", "Men seni sevem"], ["Башҡортса", "Мин һине яратам"],
+    ["Чӑвашла", "Эпӗ сана юрататӑп"], ["Саха тыла", "Мин эйигин таптыыбын"], ["Хальмг", "Би чамд дуртав"],
+    ["Буряад", "Би шамда дуратайб"], ["Ирон", "Æз дæ уарзын"], ["Нохчийн", "Суна хьо еза"],
+    ["Авар", "Дие мун йокьула"], ["Лезги", "Заз вун кӀанда"], ["Аԥсуа", "Сара бара бзиа бызбоит"],
+    ["Удмурт", "Мон тонэ яратӥсько"], ["Марий", "Мый тыйым йӧратем"], ["Коми", "Ме тэнӧ радейта"],
+    ["བོད་སྐད", "ང་ཁྱེད་རང་ལ་དགའ་པོ་ཡོད"], ["ಕನ್ನಡ", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"], ["ଓଡ଼ିଆ", "ମୁଁ ତୁମକୁ ଭଲପାଏ"],
+    ["অসমীয়া", "মই তোমাক ভাল পাওঁ"], ["سنڌي", "مان توسان پيار ڪيان ٿو"], ["कोंकणी", "हांव तुजो मोग करतां"],
+    ["भोजपुरी", "हम तोहरा से प्यार करीला"], ["मैथिली", "हम अहाँ सँ प्रेम करैत छी"], ["संस्कृतम्", "त्वयि स्निह्यामि"],
+    ["ދިވެހި", "އަހަރެން ކަލޭ ދެކެ ލޯބިވޭ"], ["کوردیی ناوەندی", "خۆشم دەوێیت"], ["Zazakî", "Ez to ra hes kena"],
+    ["粵語", "我愛你"], ["Bân-lâm-gú", "Góa ài lí"], ["Hak-kâ-ngî", "Ngài oi ngì"], ["吴语", "我爱侬"],
+    ["Hiligaynon", "Palangga ta ka"], ["Waray", "Hinihigugma ko ikaw"], ["Bikol", "Namomotan taka"],
+    ["Kapampangan", "Kaluguran daka"], ["Pangasinan", "Inaro taka"], ["Basa Bali", "Tiang tresna ring ragane"],
+    ["Batak Toba", "Holong rohangku tu ho"], ["Tetun", "Hau hadomi ó"], ["Tok Pisin", "Mi laikim yu"],
+    ["Bislama", "Mi lavem yu"], ["Chamoru", "Hu guaiya hao"], ["Kūki ʻĀirani", "Inangaro au ia koe"],
+    ["Kiribati", "I tangiriko"], ["Kajin M̧ajeļ", "Ij yokwe yuk"], ["Belau", "Ak betik a renguk er kau"],
+    ["Papiamentu", "Mi ta stimabo"], ["Patwa", "Mi luv yuh"], ["Sranantongo", "Mi lobi yu"],
+    ["Kreol morisien", "Mo kontan twa"], ["Kabuverdianu", "N kre-bu txeu"], ["Krio", "A lɛk yu"],
+    ["Fulfulde", "Mi yidi ma"], ["Bamanankan", "N b'i fɛ"], ["Eʋegbe", "Melɔ̃ wò"], ["Twi", "Medɔ wo"],
+    ["Gã", "Misumɔɔ bo"], ["Fɔngbe", "Un nyi wan nu we"], ["ትግርኛ", "የፍቅረኪ እየ"], ["Afaan Oromoo", "Sin jaalladha"],
+    ["Qafar af", "Koo kicinio"], ["Chichewa", "Ndimakukonda"], ["Gĩkũyũ", "Nĩngwendete"], ["Dholuo", "Aheri"],
+    ["Ikirundi", "Ndagukunda"], ["Xitsonga", "Ndza ku rhandza"], ["siSwati", "Ngiyakutsandza"],
+    ["Tshivenḓa", "Ndi a ni funa"], ["isiNdebele", "Ngiyakuthanda"], ["Sepedi", "Ke a go rata"],
+    ["Kituba", "Mu me zola nge"], ["Tshiluba", "Ndi mukunange"], ["Taqbaylit", "Ḥemmleɣ-kem"],
+    ["Kalaallisut", "Asavakkit"], ["ᐃᓄᒃᑎᑐᑦ", "ᓇᒡᓕᒋᕙᒋᑦ"], ["ᏣᎳᎩ", "ᎬᎨᏳᎢ"], ["Lakȟótiyapi", "Thečhíȟila"],
+    ["Anishinaabemowin", "Gizaagi'in"], ["Nēhiyawēwin", "Kisâkihitin"], ["Mapudungun", "Inche ayüeyu"],
+    ["Aymar aru", "Munsmawa"], ["K'iche'", "Katinloq'oj"], ["Q'eqchi'", "Nakatinra"], ["Bats'i k'op", "Ta jk'anot"],
+    ["Diidxazá", "Nadxiee' lii"], ["tlhIngan Hol", "qamuSHa'"], ["Sindarin", "Gi melin"],
   ];
 
   // ---------- "Nena", "bebé", "chiquita" en muchos idiomas ----------
@@ -156,28 +194,32 @@
     : ["#e0185c", "#ff4a86", "#ff8db4", "#3fcf80", "#ffc94d", "#ffe9f2", "#b48cff", "#ff8a5c", "#ff2b4a"];
   const PX = CLARO_FONDO ? 20 : 26;
   const sprites = new Map();
-  // Un "atlas" por color: todas las frases apiladas en un solo canvas (iPhone aguanta pocos canvas).
+  // Un "atlas" por color: todas las frases acomodadas en un solo canvas (iPhone aguanta pocos canvas).
   const FUENTE = `600 ${PX}px "Cormorant Garamond", Georgia, "Noto Serif", serif`;
-  const ALTO = PX + 12;
-  let anchos = null, anchoMax = 0;
+  const ALTO = PX + 12, ANCHO_ATLAS = 1024;
+  let lugares = null, altoAtlas = 0; // [x, y, ancho] de cada frase
   function texto(fi) { return fi < 0 ? ESPECIAL : FRASES[fi][1]; }
   function atlas(ci) {
-    if (!anchos) {
+    if (!lugares) {
       ctx.font = FUENTE;
-      anchos = [];
+      lugares = [];
+      let x = 0, y = 0;
       for (let fi = -1; fi < FRASES.length; fi++) {
         const w = Math.min(600, Math.ceil(ctx.measureText(texto(fi)).width) + 8);
-        anchos.push(w); anchoMax = Math.max(anchoMax, w);
+        if (x + w > ANCHO_ATLAS) { x = 0; y += ALTO; }
+        lugares.push([x, y, w]);
+        x += w;
       }
+      altoAtlas = y + ALTO;
     }
     const c = document.createElement("canvas");
-    c.width = anchoMax; c.height = ALTO * anchos.length;
+    c.width = ANCHO_ATLAS; c.height = altoAtlas;
     const g = c.getContext("2d");
     if (!g) throw new Error("sin memoria para el lienzo");
     g.font = FUENTE;
     g.textBaseline = "middle";
     g.fillStyle = COLORES[ci];
-    for (let fi = -1; fi < FRASES.length; fi++) g.fillText(texto(fi), 4, (fi + 1) * ALTO + ALTO / 2);
+    lugares.forEach(([x, y], i) => g.fillText(texto(i - 1), x + 4, y + ALTO / 2));
     return c;
   }
   const atlases = [];
@@ -186,7 +228,8 @@
     let s = sprites.get(k);
     if (s) return s;
     if (!atlases[ci]) atlases[ci] = atlas(ci);
-    s = { c: atlases[ci], y: (fi + 1) * ALTO, w: anchos[fi + 1], h: ALTO };
+    const [x, y, w] = lugares[fi + 1];
+    s = { c: atlases[ci], x, y, w, h: ALTO };
     sprites.set(k, s);
     return s;
   }
@@ -500,7 +543,7 @@
       ctx.globalAlpha = alfa;
       const co = Math.cos(a) * escala * DPR, si = Math.sin(a) * escala * DPR;
       ctx.setTransform(co, si, -si, co, px * DPR, py * DPR);
-      ctx.drawImage(s.c, 0, s.y, s.w, s.h, -s.w / 2, -s.h / 2, s.w, s.h);
+      ctx.drawImage(s.c, s.x, s.y, s.w, s.h, -s.w / 2, -s.h / 2, s.w, s.h);
     }
 
     marcador(t);
