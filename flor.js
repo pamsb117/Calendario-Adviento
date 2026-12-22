@@ -97,7 +97,6 @@
       flor: "tulipan",
       titulo: "Feliz cumpleaños, Dianita",
       texto: `Un ramo de tulipanes con "te amo" en ${IDIOMAS} idiomas, para la niña más bonita en su día. Te lo voy a seguir diciendo en todos, todos los días. 🎂🌷`,
-      tilt: 0.3, zoom: 0.84, encoge: 0.3,
     },
   };
   const tipo = VERSIONES[params.get("v")] ? params.get("v") : "mes";
@@ -137,8 +136,10 @@
   const lienzo = document.getElementById("lienzo");
   const ctx = lienzo.getContext("2d");
   let W = 0, H = 0, DPR = 1;
+  // Los tulipanes van a máxima nitidez; si el celular no alcanza, baja solita
+  let maxDPR = CLARO_FONDO ? 3 : 2;
   function medir() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, maxDPR);
     W = innerWidth; H = innerHeight;
     lienzo.width = Math.round(W * DPR);
     lienzo.height = Math.round(H * DPR);
@@ -149,9 +150,11 @@
   // ---------- Colores y "sprites" de cada frase ----------
   //            0 fresa    1 rosa     2 rosa claro 3 verde   4 oro      5 blanco   6 lila     7 coral    8 rojo
   const COLORES = CLARO_FONDO
-    ? ["#c80f4f", "#e62e74", "#f2679a", "#249a5a", "#d39a12", "#e7a6c0", "#8457d8", "#ec6434", "#d4183a"]
+    ? ["#c80f4f", "#e62e74", "#f2679a", "#249a5a", "#d39a12", "#e7a6c0", "#8457d8", "#ec6434", "#d4183a",
+      // 9 verde oscuro, 10 oro viejo, 11 morado, 12 vino
+      "#17663a", "#8a5a02", "#5a30ad", "#8a0a36"]
     : ["#e0185c", "#ff4a86", "#ff8db4", "#3fcf80", "#ffc94d", "#ffe9f2", "#b48cff", "#ff8a5c", "#ff2b4a"];
-  const PX = 26;
+  const PX = CLARO_FONDO ? 20 : 26;
   const sprites = new Map();
   // Un "atlas" por color: todas las frases apiladas en un solo canvas (iPhone aguanta pocos canvas).
   const FUENTE = `600 ${PX}px "Cormorant Garamond", Georgia, "Noto Serif", serif`;
@@ -190,30 +193,23 @@
 
   // ---------- Formas de las flores ----------
   const GERBERA = [
-    { n: 26, largo: 0.24, ancho: 0.045, cerrado: 0.04, abierto: 1.0, r0: 0.17, y0: 0.04, forma: "tira" },
-    { n: 22, largo: 0.84, ancho: 0.088, cerrado: 0.07, abierto: 1.36, r0: 0.19, y0: 0.01, forma: "tira" },
-    { n: 22, largo: 0.8, ancho: 0.088, cerrado: 0.11, abierto: 1.5, r0: 0.2, y0: -0.01, forma: "tira", medio: true },
+    { n: 26, largo: 0.24, ancho: 0.045, cerrado: 0.04, abierto: 1.0, r0: 0.17, y0: 0.04 },
+    { n: 22, largo: 0.84, ancho: 0.088, cerrado: 0.07, abierto: 1.36, r0: 0.19, y0: 0.01 },
+    { n: 22, largo: 0.8, ancho: 0.088, cerrado: 0.11, abierto: 1.5, r0: 0.2, y0: -0.01, medio: true },
   ];
-  const SEPALO = { n: 12, largo: 0.3, ancho: 0.05, cerrado: 1.9, abierto: 2.3, r0: 0.12, y0: -0.05, forma: "tira" };
-  const TULIPAN = [
-    { n: 3, largo: 0.62, ancho: 0.34, cerrado: 0.02, abierto: 0.26, r0: 0.04, y0: 0.0, forma: "copa" },
-    { n: 3, largo: 0.66, ancho: 0.36, cerrado: 0.05, abierto: 0.36, r0: 0.07, y0: -0.03, forma: "copa", medio: true },
-  ];
+  const SEPALO = { n: 12, largo: 0.3, ancho: 0.05, cerrado: 1.9, abierto: 2.3, r0: 0.12, y0: -0.05 };
   const DISCO = 0.19;
 
   function puntoPetalo(cap, theta, u, v, b, out) {
     const phiBase = cap.cerrado + (cap.abierto - cap.cerrado) * b;
-    const tira = cap.forma === "tira";
-    const curl = tira ? -0.35 + 0.55 * b : -0.3 + 0.45 * b;
+    const curl = -0.35 + 0.55 * b;
     const phi = phiBase + curl * u * u * 0.6;
     const sp = Math.sin(phi), cp = Math.cos(phi);
     let radial = cap.r0 + cap.largo * u * sp;
     let y = cap.y0 + cap.largo * u * cp;
-    const hw = tira
-      ? cap.ancho * Math.pow(Math.sin(Math.PI * (0.04 + 0.92 * u)), 0.35)
-      : cap.ancho * Math.pow(Math.sin(Math.PI * (0.08 + 0.62 * u)), 0.8);
+    const hw = cap.ancho * Math.pow(Math.sin(Math.PI * (0.04 + 0.92 * u)), 0.35);
     const lat = v * hw * (1 - 0.35 * (1 - b));
-    const copa = v * v * hw * (tira ? 0.35 : 0.6);
+    const copa = v * v * hw * 0.35;
     radial -= copa * cp;
     y += copa * sp;
     const ct = Math.cos(theta), st = Math.sin(theta);
@@ -241,16 +237,12 @@
   }
 
   // [x, y, z, colores]  — las cabezas de las flores
-  const DISENO = V.flor === "gerbera"
-    ? { esc: 0.6, base: -2.0, cabezas: [
-        [0, 0.62, -0.05, [1, 2]], [-0.8, 0.3, 0.1, [7, 2]], [0.8, 0.34, -0.12, [6, 2]],
-        [-0.4, 0.08, 0.62, [0, 1]], [0.45, 0.12, 0.58, [2, 1]], [0.1, 0.18, -0.7, [8, 7]],
-      ] }
-    : { esc: 0.64, base: -2.0, cabezas: [
-        [0, 0.9, 0, [1, 2]], [-0.45, 0.66, 0.3, [8, 1]], [0.48, 0.7, -0.22, [6, 2]],
-        [-0.12, 0.62, -0.5, [5, 2]], [0.26, 0.58, 0.5, [0, 1]], [-0.86, 0.32, -0.1, [7, 4]],
-        [0.86, 0.34, 0.16, [2, 5]], [-0.5, 0.26, -0.58, [1, 2]], [0.56, 0.24, 0.56, [4, 7]],
-      ] };
+  const DISENO = {
+    esc: 0.6, base: -2.0, cabezas: [
+      [0, 0.62, -0.05, [1, 2]], [-0.8, 0.3, 0.1, [7, 2]], [0.8, 0.34, -0.12, [6, 2]],
+      [-0.4, 0.08, 0.62, [0, 1]], [0.45, 0.12, 0.58, [2, 1]], [0.1, 0.18, -0.7, [8, 7]],
+    ],
+  };
 
   const FLORES = DISENO.cabezas.map(([x, y, z, col], j) => {
     const B = DISENO.base;
@@ -283,11 +275,12 @@
     p.sz = -2 + azar() * 5.4;
   }
 
-  const capas = V.flor === "gerbera" ? GERBERA : TULIPAN;
+  const capas = GERBERA;
   const areaFlor = capas.reduce((s, c) => s + c.n * c.largo * c.ancho, 0);
-  const porFlor = Math.round((N * (V.flor === "gerbera" ? 0.56 : 0.5)) / FLORES.length);
+  const porFlor = Math.round((N * 0.56) / FLORES.length);
   const loc = [0, 0, 0], loc2 = [0, 0, 0], w1 = [0, 0, 0], w2 = [0, 0, 0];
 
+  function armarGerberas() {
   FLORES.forEach((fl) => {
     capas.forEach((cap, L) => {
       const cuantos = Math.round((porFlor * cap.n * cap.largo * cap.ancho) / areaFlor);
@@ -299,7 +292,7 @@
         const u = Math.pow(azar(), borde ? 0.9 : 0.7) * 0.97 + 0.02;
         const v = borde ? (azar() < 0.5 ? -1 : 1) * (0.9 + azar() * 0.1) : vena ? (azar() - 0.5) * 0.1 : azar() * 2 - 1;
         let c = fl.col[azar() < 0.6 ? 0 : 1];
-        if (borde) c = V.flor === "tulipan" ? CLARO[fl.col[0]] ?? fl.col[0] : fl.col[0];
+        if (borde) c = fl.col[0];
         else if (u < 0.24 && azar() < 0.75) c = CLARO[fl.col[0]] ?? c;
         const p = {
           tipo: "petalo", fl, cap,
@@ -307,11 +300,11 @@
           u, v, f: frase(), c,
           tam: borde || vena ? 0.03 + azar() * 0.008 : 0.036 + azar() * 0.016, t0: 2.6 + fl.j * 0.15 + L * 0.3 + azar() * 1.2, dur: 1.9,
         };
-        if (V.flor === "gerbera" && L === 0) p.c = fl.col[0] === 2 ? 1 : 0;
+        if (L === 0) p.c = fl.col[0] === 2 ? 1 : 0;
         inicio(p); P.push(p);
       }
     });
-    if (V.flor === "gerbera") {
+    {
       // Centro dorado
       // ojo verde, anillo fresa y corona de estambres dorados un poquito levantada
       for (let i = 0; i < (N * 0.1) / FLORES.length; i++) {
@@ -364,7 +357,7 @@
     { y: -1.15, psi: 0.3, largo: 0.85 }, { y: -1.2, psi: 2.4, largo: 0.8 }, { y: -1.3, psi: 4.2, largo: 0.75 },
     { y: -1.05, psi: 1.3, largo: 0.7 }, { y: -1.1, psi: 5.3, largo: 0.7 },
   ];
-  if (V.flor === "gerbera") HOJAS.forEach((h, hi) => {
+  HOJAS.forEach((h, hi) => {
     const el = 0.75;
     const dX = Math.cos(el) * Math.cos(h.psi), dY = Math.sin(el), dZ = Math.cos(el) * Math.sin(h.psi);
     const lX = -Math.sin(h.psi), lZ = Math.cos(h.psi);
@@ -381,93 +374,34 @@
   });
 
   // Listón que amarra el ramo
-  if (V.flor === "gerbera") for (let i = 0; i < N * 0.035; i++) {
+  for (let i = 0; i < N * 0.035; i++) {
     const ph = azar() * Math.PI * 2, y = -1.5 + (azar() - 0.5) * 0.1;
     const p = {
       tipo: "fijo", x: 0.09 * Math.cos(ph), y, z: 0.09 * Math.sin(ph), dx: -Math.sin(ph), dy: 0, dz: Math.cos(ph),
-      f: frase(), c: V.flor === "gerbera" ? 1 : 4, tam: 0.034, t0: 4.6 + azar() * 0.8, dur: 1.4,
+      f: frase(), c: 1, tam: 0.034, t0: 4.6 + azar() * 0.8, dur: 1.4,
     };
     inicio(p); P.push(p);
   }
 
-  if (V.flor === "tulipan") {
-    // Papel de regalo: cono de dos capas con la orilla de picos
-    const Y0 = -2.2, Y1 = -0.95;
-    const radio = (y) => 0.06 + 0.66 * ((y - Y0) / (Y1 - Y0));
-    [{ c: 2, n: 0.15, giro: 0, extra: 0 }, { c: 5, n: 0.07, giro: Math.PI / 5, extra: 0.1 }].forEach((capa) => {
-      for (let i = 0; i < N * capa.n; i++) {
-        const ph = azar() * Math.PI * 2;
-        const pico = Math.abs(Math.sin(2.5 * (ph + capa.giro)));
-        const top = Y1 + capa.extra + 0.22 * pico * pico;
-        const borde = azar() < 0.25;
-        const y = borde ? top - azar() * 0.03 : Y0 + (top - Y0) * Math.sqrt(azar());
-        const r = radio(Math.min(y, Y1 + 0.3)) + capa.extra * 0.4;
-        const p = {
-          tipo: "fijo", x: r * Math.cos(ph), y, z: r * Math.sin(ph),
-          dx: borde ? -Math.sin(ph) : 0.55 * Math.cos(ph), dy: borde ? 0 : 1.2, dz: borde ? Math.cos(ph) : 0.55 * Math.sin(ph),
-          f: frase(), c: capa.c, tam: borde ? 0.03 : 0.036, t0: 1.2 + azar() * 1.6, dur: 1.5,
-        };
-        inicio(p); P.push(p);
-      }
-    });
-
-    // Moño dorado al frente del papel
-    const yM = -1.62, rM = radio(yM) + 0.03;
-    const moño = (x, y, z, dx, dy, dz, tam) => {
-      const p = { tipo: "fijo", x, y, z, dx, dy, dz, f: frase(), c: 4, tam, t0: 4.4 + azar() * 1.2, dur: 1.5 };
-      inicio(p); P.push(p);
-    };
-    for (let i = 0; i < N * 0.035; i++) { // banda alrededor
-      const ph = azar() * Math.PI * 2, y = yM + (azar() - 0.5) * 0.07, r = radio(y) + 0.02;
-      moño(r * Math.cos(ph), y, r * Math.sin(ph), -Math.sin(ph), 0, Math.cos(ph), 0.03);
-    }
-    for (let i = 0; i < N * 0.05; i++) { // dos lazos
-      const lado = azar() < 0.5 ? -1 : 1, a = azar() * Math.PI * 2, rel = 0.85 + azar() * 0.15;
-      const z = lado * (0.17 + 0.16 * Math.cos(a) * rel), y = yM + 0.05 + 0.1 * Math.sin(a) * rel;
-      moño(rM + 0.05 + 0.04 * Math.sin(a), y, z, 0, Math.cos(a), -lado * Math.sin(a), 0.03);
-    }
-    for (let i = 0; i < N * 0.025; i++) { // colitas
-      const lado = azar() < 0.5 ? -1 : 1, u = azar();
-      moño(rM + 0.04 + 0.08 * u, yM - 0.42 * u, lado * (0.04 + 0.16 * u), 0, -1, lado * 0.4, 0.028);
-    }
-    for (let i = 0; i < N * 0.008; i++) { // nudo
-      const a = azar() * Math.PI * 2;
-      moño(rM + 0.06, yM + 0.05 + 0.04 * Math.sin(a), 0.04 * Math.cos(a), 0, 0, 1, 0.026);
-    }
-
-    // Hojas largas de tulipán asomándose del papel
-    [0.5, 1.9, 3.3, 4.6, 5.7].forEach((psi, hi) => {
-      const el = 1.18, largo = 1.05;
-      const dX = Math.cos(el) * Math.cos(psi), dY = Math.sin(el), dZ = Math.cos(el) * Math.sin(psi);
-      const lX = -Math.sin(psi), lZ = Math.cos(psi);
-      for (let i = 0; i < N * 0.018; i++) {
-        const u = azar(), v = azar() < 0.35 ? (azar() < 0.5 ? -1 : 1) : azar() * 2 - 1;
-        const hw = 0.09 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.1 + u)), 0.6);
-        const sal = 0.35 * u * u;
-        const p = {
-          tipo: "fijo",
-          x: (dX * largo * u) * (1 + sal) + lX * v * hw, y: -1.5 + dY * largo * u - 0.25 * u * u, z: (dZ * largo * u) * (1 + sal) + lZ * v * hw,
-          dx: dX, dy: dY - 0.5 * u, dz: dZ, f: frase(), c: 3, tam: 0.034, t0: 1.6 + hi * 0.1 + u * 0.7, dur: 1.5,
-        };
-        inicio(p); P.push(p);
-      }
-    });
-
-    // Brillitos dorados que titilan alrededor
-    for (let i = 0; i < N * 0.05; i++) {
-      const a = azar() * Math.PI * 2, r = 0.5 + azar() * 1.0, y = -0.9 + azar() * 2.4;
-      const p = {
-        tipo: "fijo", brillo: true, x: r * Math.cos(a), y, z: r * Math.sin(a), dx: 1, dy: 0, dz: 0,
-        f: azar() < 0.3 ? -1 : frase(), c: azar() < 0.6 ? 4 : 5, tam: 0.02 + azar() * 0.012, t0: 7.2 + azar() * 2.2, dur: 1.4,
-      };
-      inicio(p); P.push(p);
-    }
   }
 
+  // Los tulipanes viven en tulipanes.js; se arman cuando ya cargó la letra
+  let tulipanes = null;
+
   const T_BLOOM0 = 5.6, T_FINAL = 10.2;
-  const total = P.length;
-  document.getElementById("t-frases").textContent = total.toLocaleString("es-MX");
-  document.getElementById("t-idiomas").textContent = IDIOMAS;
+  let total = 0;
+  function armar() {
+    if (V.flor === "tulipan") {
+      tulipanes = crearTulipanes({ ctx, sprite, azar, cuantasFrases: FRASES.length, PX, etiqueta: "Dianita" });
+      total = tulipanes.total;
+    } else {
+      armarGerberas();
+      P.forEach((p) => sprite(p.f, p.c));
+      total = P.length;
+    }
+    document.getElementById("t-frases").textContent = total.toLocaleString("es-MX");
+    document.getElementById("t-idiomas").textContent = IDIOMAS;
+  }
 
   // ---------- Animación ----------
   const facil = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3));
@@ -488,11 +422,22 @@
     return 3;
   }
 
-  let ultimoContador = -1;
+  let ultimoContador = -1, llegadas = 0;
+  const vistos = new Set();
+  // Solo para pruebas: &t=9 congela la animación y &dpr=2 fija la nitidez
+  const congelado = prueba ? Number(params.get("t")) || 0 : 0;
+  const fijarDPR = prueba ? Number(params.get("dpr")) || 0 : 0;
+  if (fijarDPR) { maxDPR = fijarDPR; medir(); }
 
   function cuadro(ms) {
     if (!t0) t0 = ms;
-    const t = (ms - t0) / 1000 + (reducido ? 30 : 0);
+    const t = congelado || (ms - t0) / 1000 + (reducido ? 30 : 0);
+    if (tulipanes) {
+      cuadroTulipanes(ms, t);
+      marcador(t);
+      requestAnimationFrame(cuadro);
+      return;
+    }
     let bProm = 0;
     FLORES.forEach((fl, j) => { aperturas[j] = suave((t - T_BLOOM0 - j * 0.22) / 3.2); bProm += aperturas[j]; });
     bProm /= FLORES.length;
@@ -508,12 +453,12 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
-    ctx.fillStyle = CLARO_FONDO ? "#fff3f7" : "#07030a";
+    ctx.fillStyle = "#07030a";
     ctx.fillRect(0, 0, lienzo.width, lienzo.height);
-    ctx.globalCompositeOperation = CLARO_FONDO ? "source-over" : "lighter";
+    ctx.globalCompositeOperation = "lighter";
 
-    let llegadas = 0;
-    const vistos = new Set();
+    llegadas = 0;
+    vistos.clear();
 
     for (let i = 0; i < total; i++) {
       const p = P[i];
@@ -551,15 +496,19 @@
       const s = sprite(p.f, p.c);
       const escala = (p.tam * k) / PX;
       const brillo = Math.max(0.18, Math.min(1, 0.95 - (rz + 0.2) * 0.4));
-      let alfa = brillo * (0.5 + 0.5 * e) * (p.tipo === "petalo" ? 0.55 : 0.6);
-      if (p.brillo) { const tw = Math.sin(t * 2.3 + i * 1.7); alfa *= 0.2 + 0.8 * tw * tw; }
-      if (CLARO_FONDO) alfa = Math.min(1, alfa * 1.75);
+      const alfa = brillo * (0.5 + 0.5 * e) * (p.tipo === "petalo" ? 0.55 : 0.6);
       ctx.globalAlpha = alfa;
       const co = Math.cos(a) * escala * DPR, si = Math.sin(a) * escala * DPR;
       ctx.setTransform(co, si, -si, co, px * DPR, py * DPR);
       ctx.drawImage(s.c, 0, s.y, s.w, s.h, -s.w / 2, -s.h / 2, s.w, s.h);
     }
 
+    marcador(t);
+    requestAnimationFrame(cuadro);
+  }
+
+  // Contadores, fases y tarjeta final
+  function marcador(t) {
     if (llegadas !== ultimoContador) {
       ultimoContador = llegadas;
       nFrases.textContent = llegadas.toLocaleString("es-MX");
@@ -572,8 +521,60 @@
       tFinalMostrado = true;
       final.classList.add("visible");
       document.getElementById("fases").style.opacity = "0";
+      if (tulipanes) document.getElementById("hud").style.opacity = "0"; // deja lucir el ramo
     }
-    requestAnimationFrame(cuadro);
+  }
+
+  // ---------- Cámara del ramo de tulipanes ----------
+  let giro = 0, inercia = 0, dedo = null; // se puede girar con el dedo
+  if (V.flor === "tulipan") {
+    lienzo.style.touchAction = "none";
+    lienzo.addEventListener("pointerdown", (e) => { dedo = e.clientX; inercia = 0; });
+    addEventListener("pointermove", (e) => {
+      if (dedo === null) return;
+      inercia = (e.clientX - dedo) * 0.009;
+      giro -= inercia; dedo = e.clientX;
+    });
+    const soltar = () => { dedo = null; };
+    addEventListener("pointerup", soltar);
+    addEventListener("pointercancel", soltar);
+  }
+
+  let antes = 0, lentos = 0, medidos = 0;
+  function cuidarFluidez(ms) {
+    const dt = ms - antes; antes = ms;
+    if (dt > 400 || maxDPR <= 1.5 || fijarDPR) return;
+    medidos++; lentos += dt;
+    if (medidos < 45) return;
+    if (lentos / medidos > 36) { maxDPR = Math.max(1.5, Math.min(DPR, maxDPR) - 0.5); medir(); }
+    medidos = lentos = 0;
+  }
+
+  function cuadroTulipanes(ms, t) {
+    cuidarFluidez(ms);
+    if (dedo === null) { giro -= inercia; inercia *= 0.94; }
+    const ang = 0.55 * Math.sin(t * 0.38) + giro;
+    const abre = suave((t - T_BLOOM0) / 4), tilt = 0.16 + 0.22 * abre;
+    const fin = suave((t - T_FINAL + 0.4) / 1.6);
+    // Al final se acomoda en el espacio que deja libre la tarjeta
+    const libre = H - final.offsetHeight - 34;
+    const kA = Math.min((H * 0.8) / tulipanes.ALTO_TOTAL, W * 0.365), kB = Math.min(kA, (libre - 6) / tulipanes.ALTO_TOTAL);
+    const D = 5.4;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    const cy = H * 0.5 + (libre * 0.5 + 6 - H * 0.5) * fin;
+    const g = ctx.createRadialGradient((W / 2) * DPR, cy * DPR, 0, (W / 2) * DPR, cy * DPR, H * 0.62 * DPR);
+    g.addColorStop(0, "#ffffff"); g.addColorStop(0.45, "#fff3f7"); g.addColorStop(1, "#ffe3ed");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+    tulipanes.dibujar(t, {
+      ang, ca: Math.cos(ang), sa: Math.sin(ang), ct: Math.cos(tilt), st: Math.sin(tilt),
+      D, F: (kA + (kB - kA) * fin) * D, cx: W / 2, cy, DPR,
+    }, (j) => suave((t - T_BLOOM0 - j * 0.12) / 2.8));
+    llegadas = 0;
+    vistos.clear();
+    for (const p of tulipanes.palabras) if (t >= p.t0 + p.dur) { llegadas++; vistos.add(p.f < 0 ? 0 : FRASES[p.f][2]); }
   }
 
   document.getElementById("otra-vez").addEventListener("click", () => {
@@ -581,6 +582,7 @@
     tFinalMostrado = false;
     final.classList.remove("visible");
     document.getElementById("fases").style.opacity = "1";
+    document.getElementById("hud").style.opacity = "1";
   });
 
   function mostrarError(e) {
@@ -591,7 +593,7 @@
   const fuente = document.fonts && document.fonts.load ? document.fonts.load(`600 ${PX}px "Cormorant Garamond"`) : Promise.resolve();
   Promise.race([fuente.catch(() => {}), new Promise((r) => setTimeout(r, 2000))]).then(() => {
     try {
-      P.forEach((p) => sprite(p.f, p.c));
+      armar();
       document.getElementById("cargando").hidden = true;
       requestAnimationFrame(cuadro);
     } catch (e) { mostrarError(e); }
